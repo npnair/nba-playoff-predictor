@@ -1,61 +1,50 @@
 team,player,impact,games_out,games_missed
-ATL,"Henri Veesaar (ACL, season)",0.3,82,13
-ATL,"Mouhamed Gueye (foot, re-eval ~Dec 12)",0.6,8,13
-ATL,"Asa Newell (toe, ~Nov 20)",0.3,2,8
-CHA,"Kon Knueppel (hamstring, re-eval ~Dec 12)",2.5,8,11
-CHA,"Dennis Schroder (hamstring, re-eval ~Nov 25)",0.8,4,3
-CHI,"Caleb Wilson (hand, 4–6 wks)",0.2,10,1
-CLE,"Evan Mobley (toe, out Nov 14)",2.2,1,1
-CLE,"Sam Merrill (elbow, ~Nov 16)",0.5,1,4
-DAL,"Dereck Lively II (foot, ~Nov 18)",1.5,2,12
-DEN,"Julian Strawther (knee, ~Nov 29)",0.5,7,10
-DET,"Isaiah Joe (hip, ~Nov 17)",0.8,1,8
-DET,"Jalen Duren (hamstring, re-eval ~Nov 24)",2.0,5,9
-GSW,"Stephen Curry (oblique tear, re-eval late Nov, ~Dec 12)",4.3,8,3
-GSW,"Brandon Williams (hamstring, ~Nov 22)",0.5,3,3
-GSW,"Kristaps Porzingis (stepped away, indefinite)",1.5,25,13
-GSW,"Moses Moody (patellar tendon, Dec–Jan)",0.8,19,13
-GSW,"Jimmy Butler III (ACL, Jan–Feb)",3.0,31,13
-IND,"Tyrese Haliburton (hamstring, ~Nov 22)",3.0,3,9
-IND,"Johnny Furphy (knee, ~Jan)",0.3,25,13
-IND,"Ben Sheppard (meniscus surgery, ~Jan)",0.3,25,12
-LAC,"Brandon Ingram (Achilles, ~Nov 19)",1.5,2,11
-LAC,"Bradley Beal (knee, ~Nov 29)",1.0,7,11
-LAC,"Jordan Miller (rotator cuff, ~Mar)",0.3,53,11
-MEM,"Zach Edey (ankle, out Nov 14)",0.3,1,2
-MEM,"Quinten Post (concussion, out Nov 14)",0.2,1,4
-MEM,"Scotty Pippen Jr. (back, ~Nov 21)",0.5,4,7
-MIA,"Klay Thompson (ankle, out Nov 14)",0.4,1,1
-MIA,"Pelle Larsson (illness, out Nov 14)",0.2,1,1
-MIN,"Anthony Edwards (knee scope, ~Dec 21)",3.5,15,8
-MIN,"Donte DiVincenzo (Achilles, ~Apr)",1.0,67,12
-NOP,"Dejounte Murray (ankle, ~Nov 20)",0.5,3,4
-NOP,"Trey Murphy III (knee, out Nov 14)",1.5,1,4
-NOP,"Yves Missi (knee, out Nov 14)",0.5,1,11
-NOP,"Trendon Watford (ankle, out Nov 14)",0.2,1,7
-NOP,"Bryce McGowens (elbow, out Nov 14)",0.2,1,6
-OKC,"Chet Holmgren (patellar tendon, ~Jan)",2.5,25,10
-OKC,"Jalen Williams (fibula fracture, ~Mar)",2.0,53,10
-OKC,"Cason Wallace (shoulder surgery, ~Mar)",1.0,53,10
-OKC,"Thomas Sorber (knee, ~Nov 20)",0.3,2,13
-OKC,"Jaylin Williams (back, indefinite)",0.4,3,6
-ORL,"Paolo Banchero (high ankle, ~Nov 22)",2.5,3,10
-ORL,"Noah Penda (hamstring, ~Nov 18)",0.3,1,12
-PHI,"Dominick Barlow (back, ~Nov 18)",0.3,2,13
-PHI,"Adem Bona (back, re-eval ~Nov 18)",0.5,2,4
-PHI,"Ariel Hukporti (Achilles, season)",0.2,82,13
-PHX,"Mark Williams (shoulder, ~Feb)",1.5,36,11
-POR,"Ja Morant (hamstring, ~Dec 1)",1.5,10,8
-POR,"Vit Krejci (ankle surgery, ~Jan 12)",0.5,24,5
-POR,"Shaedon Sharpe (meniscus, ~Mar)",2.0,53,12
-SAC,"Ben Simmons (Achilles, season)",0.3,82,12
-SAS,"Tobias Harris (calf, ~Nov 19)",0.8,2,13
-SAS,"Jayden Quaintance (knee, ~Dec 3)",0.3,9,13
-TOR,"Kawhi Leonard (knee, ~Nov 23)",3.0,4,10
-UTA,"Lauri Markkanen (hand fracture, ~Jan 4)",1.7,21,5
-UTA,"Jusuf Nurkic (foot, re-eval ~Nov 20)",1.0,3,13
-UTA,"Jaren Jackson Jr. (MCL, ~Dec 14)",1.5,11,9
-WAS,"Tristan Vukcevic (hip, ~Nov 16)",0.3,1,13
-WAS,"Reece Beekman (AC joint, ~Dec 3)",0.3,8,12
-WAS,"Justin Champagnie (foot, ~Feb 25)",0.5,44,9
-WAS,"Jamir Watkins (ACL, ~Apr)",0.3,67,13
+ATL,"Asa Newell (toe surgery, re-eval ~Mar 17)",0.3,47,17
+ATL,"CJ McCollum (calf, ~Dec 19)",0.6,4,8
+ATL,"Mouhamed Gueye (foot, re-eval ~Dec 19)",0.6,4,22
+ATL,"Henri Veesaar (ACL, season)",0.3,82,22
+BKN,"Moritz Wagner (knee, ~Dec 10)",0.4,1,4
+BKN,"Nolan Traore (hamstring, re-eval ~Jan 27)",0.2,26,7
+CHA,"Kon Knueppel (hamstring, re-eval ~Dec 12)",2.5,2,19
+CHI,"Caleb Wilson (hand, ~Dec 13)",0.2,2,11
+CLE,"Nae'Qwan Tomlin (back, ~Dec 15)",0.2,2,22
+DAL,"Tarik Biberovic (heel, ~Dec 19)",0.2,4,22
+DAL,"Dereck Lively II (foot, ~Dec 14)",1.5,1,22
+DAL,"Sergio de Larrea (knee, ~Dec 14)",0.2,1,18
+DEN,"Spencer Jones (thumb, ~Dec 17)",0.2,3,9
+DET,"Taurean Prince (knee scope, re-eval ~Dec 26)",0.2,8,19
+GSW,"Kristaps Porzingis (stepped away, indefinite)",1.5,17,21
+GSW,"Moses Moody (patellar tendon, ~Dec 30)",0.8,12,21
+GSW,"Jimmy Butler III (ACL, Jan–Feb)",3.0,23,21
+IND,"Johnny Furphy (reconditioning, ~Dec 10)",0.3,1,22
+IND,"Quenton Jackson (foot, 10–12 wks, ~Feb 26)",0.4,37,1
+IND,"Ben Sheppard (meniscus surgery, ~Jan)",0.3,16,21
+LAC,"Jordan Miller (rotator cuff, ~Mar)",0.3,43,21
+MEM,"Cameron Boozer (ankle, re-eval ~Dec 21)",1.2,6,8
+MEM,"GG Jackson II (foot fracture, re-eval ~Jan 18)",0.2,19,12
+MIL,"Myles Turner (MCL, re-eval ~Jan 12)",0.2,16,4
+MIN,"Donte DiVincenzo (Achilles, ~Jan 3)",1.0,12,23
+MIN,"Anthony Edwards (knee scope, ~Dec 21)",3.5,5,19
+OKC,"Jalen Williams (ankle/fibula, ~Mar)",2.0,38,19
+OKC,"Thomas Sorber (knee scope, ~Jan 31)",0.3,26,22
+OKC,"Cason Wallace (shoulder surgery, ~Mar)",1.0,44,19
+OKC,"Chet Holmgren (patellar tendon, ~Jan)",2.5,16,19
+ORL,"Izaiyah Nelson (ankle, ~Dec 14)",0.2,2,20
+ORL,"Noah Penda (hamstring, ~Dec 14)",0.3,2,20
+ORL,"Jonathan Isaac (knee, ~Dec 14)",0.2,2,20
+ORL,"Paolo Banchero (ankle, no timetable, ~Dec 14)",2.5,2,18
+PHI,"Ariel Hukporti (Achilles, season)",0.2,82,24
+PHX,"Mark Williams (shoulder, ~Feb 3)",1.5,27,21
+POR,"Vit Krejci (ankle surgery, ~Jan 12)",0.5,15,16
+POR,"Shaedon Sharpe (meniscus, ~Mar)",2.0,42,23
+SAC,"Zach LaVine (knee, ~Dec 16)",0.7,2,5
+SAC,"Ben Simmons (Achilles, season)",0.3,82,21
+SAS,"Jayden Quaintance (knee, ~Dec 13)",0.3,1,24
+TOR,"Trayce Jackson-Davis (ankle, ~Dec 10)",0.5,1,6
+TOR,"Kawhi Leonard (knee, ~Dec 13)",3.0,2,19
+UTA,"Josh Green (ankle, re-eval ~Dec 16)",0.2,3,3
+UTA,"Lauri Markkanen (hand fracture, ~Jan 4)",1.7,12,15
+UTA,"Jaren Jackson Jr. (MCL, ~Dec 14)",1.5,2,19
+WAS,"Tristan Vukcevic (hip, ~Dec 14)",0.3,2,22
+WAS,"Justin Champagnie (foot, ~Feb 25)",0.5,36,18
+WAS,"Jamir Watkins (ACL, ~Apr)",0.3,58,22
