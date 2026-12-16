@@ -15,22 +15,22 @@ ATL,ejiofzu01,Zuby Ejiofor,PF,14.6,-1.53,277
 ATL,finnedo01,Dorian Finney-Smith,PF,11.5,-4.05,648
 ATL,newelas01,Asa Newell,PF,11.2,-2.09,555
 ATL,dennira01,RayJ Dennis,PG,10.5,-2.48,253
+BKN,murphtr02,Trey Murphy III,SF,33.9,1.12,2901
 BKN,randlju01,Julius Randle,PF,33.7,-0.13,3458
-BKN,portemi01,Michael Porter Jr.,SF,33.4,0.68,2501
-BKN,brownmi02,Mikel Brown Jr.,PG,25.6,-2.61,538
+BKN,brownmi02,Mikel Brown Jr.,PG,25.6,-2.55,538
 BKN,clownno01,Noah Clowney,PF,24.4,-2.62,2366
 BKN,sharpda01,Day'Ron Sharpe,C,23.5,2.11,1794
 BKN,demineg01,Egor Dëmin,PG,23.3,-4.23,1732
-BKN,wolfda01,Danny Wolf,C,22.8,-1.97,1664
+BKN,wolfda01,Danny Wolf,SG,22.8,-2.03,1664
 BKN,traorno01,Nolan Traoré,PG,22.2,-2.06,1555
+BKN,poolejo01,Jordan Poole,SG,22.1,-0.86,1380
 BKN,elliske01,Keon Ellis,SG,19.6,-2.55,1940
 BKN,sarafbe01,Ben Saraf,SG,18.3,-5.19,928
 BKN,johnsch06,Chaney Johnson,SF,16.8,-3.0,596
-BKN,mannte01,Terance Mann,SG,16.8,-4.59,1656
 BKN,poweldr01,Drake Powell,SG,16.4,-5.38,1356
 BKN,wagnemo01,Moritz Wagner,C,15.1,-0.14,717
 BKN,nelsogr02,Grant Nelson,SF,12.2,-0.6,179
-BKN,minotjo01,Josh Minott,SF,10.3,-0.82,922
+BKN,minotjo01,Josh Minott,SF,10.3,-0.77,922
 BKN,jeffejo01,Joshua Jefferson,PF,4.0,-2.8,4
 BKN,bilodty01,Tyler Bilodeau,PF,3.7,-2.44,11
 BOS,tatumja01,Jayson Tatum,SF,34.2,4.95,1326
@@ -53,7 +53,7 @@ BOS,mitchdi01,Dillon Mitchell,SF,4.5,-1.94,9
 CHA,millebr02,Brandon Miller,SF,31.3,-1.54,2667
 CHA,reidna01,Naz Reid,C,30.6,-2.45,2788
 CHA,knuepko01,Kon Knueppel,SF,29.2,0.62,2557
-CHA,diabamo01,Moussa Diabaté,C,29.1,1.62,2541
+CHA,diabamo01,Moussa Diabaté,C,29.1,1.68,2541
 CHA,allengr01,Grayson Allen,SG,28.2,1.47,2024
 CHA,whiteco01,Coby White,PG,25.4,-0.24,1684
 CHA,schrode01,Dennis Schröder,PG,25.1,-4.44,2031
@@ -67,8 +67,8 @@ CHA,steinha02,Hannes Steinbach,PF,11.6,-2.14,93
 CHA,hallpj01,PJ Hall,C,10.3,-2.37,225
 CHA,mcneeli01,Liam McNeeley,SF,9.9,-4.12,448
 CHI,wilsoca01,Caleb Wilson,PF,30.8,-1.83,308
-CHI,giddejo01,Josh Giddey,PG,29.7,0.11,2390
-CHI,powelno01,Norman Powell,SG,29.6,-0.23,2161
+CHI,giddejo01,Josh Giddey,PG,29.7,0.17,2390
+CHI,powelno01,Norman Powell,SG,29.6,-0.17,2161
 CHI,buzelma01,Matas Buzelis,SF,28.6,-1.87,2958
 CHI,okorois01,Isaac Okoro,SG,25.6,-3.3,2321
 CHI,smithja04,Jalen Smith,C,24.0,0.26,1656
@@ -78,25 +78,26 @@ CHI,willipa01,Patrick Williams,PF,19.8,-3.35,1824
 CHI,hieldbu01,Buddy Hield,SG,18.6,0.87,1272
 CHI,hawkijo01,Jordan Hawkins,SG,14.5,-3.51,920
 CHI,millele01,Leonard Miller,SF,14.4,-2.5,908
-CHI,colliza01,Zach Collins,C,14.4,-2.42,345
+CHI,colliza01,Zach Collins,C,14.4,-2.38,345
 CHI,selleja01,Jaylin Sellers,PG,12.0,-0.45,96
+CHI,peterdr01,Drew Peterson,PF,10.7,-3.59,64
 CHI,essenno01,Noa Essengue,PF,10.6,-7.12,337
 CHI,awakato01,Tobe Awaka,PF,10.2,-1.69,41
 CHI,swainda01,Dailyn Swain,SG,9.6,-2.59,67
-CLE,hardeja01,James Harden,PG,34.0,1.08,3211
-CLE,mitchdo01,Donovan Mitchell,SG,33.7,3.4,3153
-CLE,mobleev01,Evan Mobley,PF,31.8,2.28,2518
-CLE,watsope01,Peyton Watson,SF,28.4,-2.44,2182
-CLE,allenja01,Jarrett Allen,C,27.7,1.01,2133
-CLE,tysonja01,Jaylon Tyson,SF,25.5,-3.83,2146
-CLE,merrisa01,Sam Merrill,SG,24.6,-1.02,1827
-CLE,thomame01,Meleek Thomas,SG,22.8,-1.16,455
-CLE,hezonma01,Mario Hezonja,PF,17.7,-2.19,407
-CLE,proctty01,Tyrese Proctor,PG,17.2,-2.98,1020
+CLE,hardeja01,James Harden,PG,34.0,1.32,3247
+CLE,mitchdo01,Donovan Mitchell,SG,33.8,3.39,3189
+CLE,mobleev01,Evan Mobley,PF,31.9,2.39,2553
+CLE,watsope01,Peyton Watson,SF,28.2,-2.58,2203
+CLE,allenja01,Jarrett Allen,C,27.8,1.06,2165
+CLE,tysonja01,Jaylon Tyson,SF,25.0,-4.09,2159
+CLE,merrisa01,Sam Merrill,SG,24.8,-0.85,1857
+CLE,thomame01,Meleek Thomas,SG,22.5,-0.95,472
+CLE,hezonma01,Mario Hezonja,PF,17.7,-2.12,407
+CLE,proctty01,Tyrese Proctor,PG,16.8,-2.99,1025
 CLE,tomlina01,Nae'Qwan Tomlin,PF,15.7,-2.08,1004
 CLE,bryanth01,Thomas Bryant,C,13.7,-0.88,980
-CLE,portecr01,Craig Porter Jr.,PG,13.2,-0.97,1313
-CLE,omierno01,Norchad Omier,PF,8.3,-0.1,142
+CLE,portecr01,Craig Porter Jr.,PG,13.2,-0.91,1313
+CLE,omierno01,Norchad Omier,PF,8.7,-0.21,157
 CLE,austiza01,Zack Austin,SG,5.2,-1.58,21
 CLE,diopkh01,Khalifa Diop,C,2.0,-2.53,4
 CLE,udehjer01,Ernest Udeh Jr.,C,1.0,-1.99,1
@@ -113,27 +114,27 @@ DAL,johnsmo01,Morez Johnson Jr.,C,18.0,-3.81,413
 DAL,claytwa01,Walter Clayton,PG,17.9,-1.63,1796
 DAL,livelde01,Dereck Lively II,C,16.4,-1.18,115
 DAL,sassema01,Marcus Sasser,PG,12.6,-3.13,638
-DAL,delarse01,Sergio de Larrea,PG,11.5,-2.44,46
+DAL,delarse01,Sergio de Larrea,PG,11.5,-2.45,46
 DAL,howarje01,Jett Howard,SF,8.6,-2.97,724
 DAL,cissemo01,Moussa Cissé,C,7.7,-2.75,576
 DAL,lawalto01,Tobi Lawal,PF,4.5,-2.19,36
-DEN,murraja01,Jamal Murray,PG,36.0,4.52,3449
-DEN,jokicni01,Nikola Jokić,C,35.9,8.73,3101
-DEN,braunch01,Christian Braun,SG,32.7,-0.91,2128
-DEN,johnsca02,Cameron Johnson,PF,29.0,-1.34,2211
-DEN,gordoaa01,Aaron Gordon,PF,28.2,-1.47,1627
-DEN,derozde01,DeMar DeRozan,SF,24.9,-3.49,2865
+DEN,murraja01,Jamal Murray,PG,35.9,4.41,3482
+DEN,jokicni01,Nikola Jokić,C,35.8,8.56,3135
+DEN,braunch01,Christian Braun,SG,32.7,-0.97,2159
+DEN,johnsca02,Cameron Johnson,PF,28.9,-1.17,2237
+DEN,gordoaa01,Aaron Gordon,PF,28.1,-1.39,1654
+DEN,derozde01,DeMar DeRozan,SF,24.8,-3.23,2887
 DEN,jonessp01,Spencer Jones,SF,19.8,-3.43,1612
-DEN,brazitr01,Trevon Brazile,PF,17.3,-1.75,399
-DEN,strawju01,Julian Strawther,SG,16.4,-2.11,989
-DEN,nembhry01,Ryan Nembhard,PG,16.0,-5.02,1296
+DEN,brazitr01,Trevon Brazile,PF,17.5,-1.87,420
+DEN,strawju01,Julian Strawther,SG,16.4,-1.96,1005
+DEN,nembhry01,Ryan Nembhard,PG,16.0,-4.86,1311
 DEN,whitmca01,Cam Whitmore,SF,14.8,-2.1,378
-DEN,baglema01,Marvin Bagley III,PF,14.7,-1.81,1486
+DEN,baglema01,Marvin Bagley III,PF,14.7,-1.05,1500
 DEN,hopkibr01,Bryce Hopkins,SF,13.3,-3.85,120
 DEN,jonesty01,Tyus Jones,PG,11.5,-3.46,1166
 DEN,nnajize01,Zeke Nnaji,PF,8.6,-1.09,651
-DEN,diallal01,Alpha Diallo,SF,6.8,-3.24,61
-DEN,holmeda01,DaRon Holmes,PF,6.2,-1.7,225
+DEN,diallal01,Alpha Diallo,SF,6.8,-3.22,61
+DEN,holmeda01,DaRon Holmes,PF,6.2,-1.68,225
 DET,cunnica01,Cade Cunningham,PG,34.5,5.05,2694
 DET,robindu01,Duncan Robinson,SF,29.0,0.15,2651
 DET,thompau01,Ausar Thompson,SF,28.8,3.43,2616
@@ -154,7 +155,7 @@ DET,jonesis01,Isaac Jones,PF,4.0,-2.75,57
 GSW,lendeya01,Yaxel Lendeborg,SF,32.1,0.13,802
 GSW,podzibr01,Brandin Podziemski,SG,31.6,0.81,3092
 GSW,butleji01,Jimmy Butler,SF,31.1,4.19,1182
-GSW,curryst01,Stephen Curry,PG,28.8,8.83,1712
+GSW,curryst01,Stephen Curry,PG,28.8,8.89,1712
 GSW,greendr01,Draymond Green,PF,26.5,-1.16,2388
 GSW,moodymo01,Moses Moody,SG,25.7,-0.37,1540
 GSW,porzikr01,Kristaps Porziņģis,C,24.0,0.94,769
@@ -202,8 +203,8 @@ IND,mccontj01,T.J. McConnell,PG,15.9,1.11,1141
 IND,smithbr01,Braden Smith,PG,14.8,-2.05,237
 IND,brownko01,Kobe Brown,PF,13.3,-3.26,1057
 IND,nancela02,Larry Nance Jr.,PF,12.6,-1.38,736
-LAC,ingrabr01,Brandon Ingram,SF,33.3,0.05,2866
-LAC,garlada01,Darius Garland,PG,31.8,-1.15,2127
+LAC,ingrabr01,Brandon Ingram,SF,33.3,0.01,2866
+LAC,garlada01,Darius Garland,PG,31.8,-1.21,2127
 LAC,hachiru01,Rui Hachimura,PF,29.6,-1.44,2562
 LAC,jonesde02,Derrick Jones Jr.,SF,27.8,-0.04,1997
 LAC,dunnkr01,Kris Dunn,SG,25.0,0.01,2807
@@ -222,15 +223,15 @@ LAC,milleba01,Baba Miller,SF,8.3,-0.84,157
 LAC,chrisca02,Cam Christie,SG,6.9,-4.88,523
 LAC,martini01,Nick Martinelli,SF,4.3,-1.58,26
 LAL,doncilu01,Luka Dončić,PG,36.2,7.76,3055
-LAL,reaveau01,Austin Reaves,SG,35.5,1.29,2447
+LAL,reaveau01,Austin Reaves,SG,35.5,1.23,2447
 LAL,kesslwa01,Walker Kessler,C,31.6,1.56,920
 LAL,grimequ01,Quentin Grimes,SG,29.2,-0.8,2876
-LAL,laravja01,Jake LaRavia,PF,25.5,-0.75,2678
-LAL,willizi02,Ziaire Williams,SF,22.5,-0.41,1773
+LAL,laravja01,Jake LaRavia,PF,25.5,-0.82,2678
+LAL,willizi02,Ziaire Williams,SF,22.5,-0.47,1773
 LAL,thybuma01,Matisse Thybulle,SF,21.9,2.16,1085
 LAL,mamuksa01,Sandro Mamukelashvili,C,21.5,0.2,2285
 LAL,sextoco01,Collin Sexton,SG,19.4,-2.01,2037
-LAL,vandeja01,Jarred Vanderbilt,PF,12.9,-0.97,1328
+LAL,vandeja01,Jarred Vanderbilt,PF,12.9,-1.03,1328
 LAL,smithni01,Nick Smith Jr.,SG,12.5,-3.62,375
 LAL,looneke01,Kevon Looney,C,11.6,-2.39,359
 LAL,hardyja02,Jaden Hardy,SG,10.3,-5.39,925
@@ -245,7 +246,7 @@ MEM,jeromty01,Ty Jerome,PG,26.9,3.43,893
 MEM,wellsja01,Jaylen Wells,SG,26.0,-0.35,2518
 MEM,grantje01,Jerami Grant,PF,25.0,0.01,2072
 MEM,spencca01,Cam Spencer,PG,24.7,4.25,2391
-MEM,edeyza01,Zach Edey,C,22.1,-0.5,712
+MEM,edeyza01,Zach Edey,C,22.1,-0.55,712
 MEM,stewais01,Isaiah Stewart,C,20.1,-0.49,1712
 MEM,murrakr01,Kris Murray,SF,20.0,0.51,1758
 MEM,smallja01,Javon Small,PG,19.0,0.96,1179
@@ -253,7 +254,7 @@ MEM,pippesc02,Scotty Pippen Jr.,PG,18.6,-2.33,335
 MEM,hendrta01,Taylor Hendricks,PF,18.3,-0.69,1515
 MEM,jacksgg01,GG Jackson II,PF,17.9,-2.71,1358
 MEM,mashaja01,Jahmai Mashack,SG,15.2,-3.15,852
-MEM,prospol01,Olivier-Maxence Prosper,PF,14.1,-2.65,1207
+MEM,prospol01,Olivier-Maxence Prosper,PF,14.1,-2.71,1207
 MEM,postqu01,Quinten Post,C,12.6,-3.31,1325
 MEM,lopezka01,Karim López,SF,3.0,-1.74,21
 MIA,mitchda01,Davion Mitchell,PG,33.4,-0.2,2885
@@ -289,7 +290,7 @@ MIL,diengou01,Ousmane Dieng,PF,17.3,-2.67,1373
 MIL,jakucka01,Kasparas Jakučionis,SG,17.1,-1.16,1264
 MIL,joneska03,Kam Jones,SG,16.6,-4.99,616
 MIL,trentga02,Gary Trent Jr.,SG,16.4,-5.21,1494
-MIL,leverca01,Caris LeVert,SG,14.6,-2.42,1253
+MIL,leverca01,Caris LeVert,SG,14.6,-2.46,1253
 MIL,simsje01,Jericho Sims,C,13.2,-6.42,1451
 MIL,markobo01,Bogoljub Markovic,PF,4.3,-1.95,13
 MIN,edwaran01,Anthony Edwards,SG,34.7,4.76,2272
@@ -301,28 +302,28 @@ MIN,kuminjo01,Jonathan Kuminga,SF,29.4,-1.12,1659
 MIN,ballla01,LaMelo Ball,PG,28.3,2.65,2586
 MIN,shannte01,Terrence Shannon Jr.,SG,20.9,-0.62,1083
 MIN,lylestr01,Trey Lyles,PF,20.6,0.07,557
-MIN,hylanbo01,Bones Hyland,PG,17.5,5.46,1659
+MIN,hylanbo01,Bones Hyland,PG,17.5,5.4,1659
 MIN,berinjo01,Joan Beringer,C,14.7,1.3,751
-MIN,clarkja02,Jaylen Clark,SG,13.3,-0.78,1051
-MIN,willico04,Cody Williams,SG,13.1,-7.09,1703
-MIN,pullizy01,Zyon Pullin,SG,9.9,-0.49,174
+MIN,clarkja02,Jaylen Clark,SG,13.3,-0.82,1051
+MIN,willico04,Cody Williams,SG,13.1,-7.14,1703
+MIN,pullizy01,Zyon Pullin,SG,9.9,-0.51,174
 MIN,zikarro01,Rocco Zikarsky,C,6.7,-1.86,38
 MIN,broomjo01,Johni Broome,PF,5.8,-5.32,86
 MIN,evansis01,Isaiah Evans,SG,3.0,-3.74,27
-NOP,murphtr02,Trey Murphy III,SF,33.9,1.12,2901
+NOP,portemi01,Michael Porter Jr.,SF,33.4,0.68,2501
 NOP,willizi01,Zion Williamson,PF,32.3,3.25,2643
 NOP,beysa01,Saddiq Bey,SF,29.9,-0.63,3042
 NOP,fearsje01,Jeremiah Fears,PG,29.2,-2.85,2936
 NOP,greenja05,Jalen Green,SG,27.1,-2.86,1489
 NOP,joneshe01,Herbert Jones,SF,25.9,-5.3,2210
 NOP,queende01,Derik Queen,C,22.9,0.09,2621
-NOP,poolejo01,Jordan Poole,SG,22.1,-0.86,1380
 NOP,mathube01,Bennedict Mathurin,SF,21.3,-5.22,1809
 NOP,reeseju01,Julian Reese,C,21.3,-4.49,434
 NOP,missiyv01,Yves Missi,C,20.3,-2.47,1607
 NOP,mcgowbr01,Bryce McGowens,SG,17.5,-0.55,1090
-NOP,watfotr01,Trendon Watford,PF,17.1,-1.97,1111
-NOP,matkoka01,Karlo Matković,PF,15.6,-1.97,1232
+NOP,watfotr01,Trendon Watford,PF,17.1,-2.01,1111
+NOP,mannte01,Terance Mann,SG,16.8,-4.59,1656
+NOP,matkoka01,Karlo Matković,PF,15.6,-2.03,1232
 NOP,jordade01,DeAndre Jordan,C,15.5,-0.62,296
 NOP,pierrja01,Jaron Pierre Jr.,SG,14.1,-3.82,99
 NOP,johnsaj01,AJ Johnson,SG,8.1,-6.59,497
@@ -333,7 +334,7 @@ NYK,townska01,Karl-Anthony Towns,C,32.1,5.19,3104
 NYK,hartjo01,Josh Hart,SF,30.8,0.34,2648
 NYK,bridgmi01,Mikal Bridges,SF,30.3,0.36,3455
 NYK,shamela01,Landry Shamet,SG,26.9,-0.37,1909
-NYK,mcbrimi01,Miles McBride,SG,20.7,-0.25,1458
+NYK,mcbrimi01,Miles McBride,SG,20.7,-0.19,1458
 NYK,drumman01,Andre Drummond,C,15.4,-1.79,1513
 NYK,alvarjo01,Jose Alvarado,PG,14.5,-1.19,1578
 NYK,clarkjo01,Jordan Clarkson,SG,13.2,-3.34,1404
@@ -350,7 +351,7 @@ OKC,willija06,Jalen Williams,SF,29.1,0.72,1031
 OKC,mitchaj01,Ajay Mitchell,SG,28.5,0.43,2155
 OKC,harteis01,Isaiah Hartenstein,C,25.9,1.45,1774
 OKC,mccaija01,Jared McCain,SG,25.2,-2.42,1870
-OKC,wallaca01,Cason Wallace,SG,24.2,1.13,2095
+OKC,wallaca01,Cason Wallace,SG,24.2,1.11,2095
 OKC,maraad01,Aday Mara,C,23.1,-0.12,462
 OKC,carusal01,Alex Caruso,SG,20.9,2.5,1443
 OKC,willike04,Kenrich Williams,PF,20.2,-0.01,1408
@@ -385,7 +386,7 @@ PHI,jamesle01,LeBron James,PF,32.8,3.03,2673
 PHI,embiijo01,Joel Embiid,C,31.8,1.55,1839
 PHI,wadede01,Dean Wade,PF,24.9,-0.71,1717
 PHI,caldwke01,Kentavious Caldwell-Pope,SF,23.5,-2.44,1743
-PHI,simonan01,Anfernee Simons,SG,22.9,-2.58,1971
+PHI,simonan01,Anfernee Simons,SG,22.9,-2.52,1971
 PHI,barlodo01,Dominick Barlow,C,21.4,0.17,1857
 PHI,bonaad01,Adem Bona,C,15.4,-3.39,1506
 PHI,loveca01,Caleb Love,SG,15.1,-7.28,1048
@@ -399,7 +400,7 @@ PHX,bookede01,Devin Booker,SG,34.6,1.02,3021
 PHX,brookdi01,Dillon Brooks,SF,30.0,-2.27,2448
 PHX,bridgmi02,Miles Bridges,PF,29.6,1.8,3114
 PHX,murrade01,Dejounte Murray,PG,27.9,-1.05,726
-PHX,gilleco01,Collin Gillespie,PG,26.5,1.03,2923
+PHX,gilleco01,Collin Gillespie,PG,26.5,0.96,2923
 PHX,willima07,Mark Williams,C,23.6,1.4,1416
 PHX,ighodos01,Oso Ighodaro,C,22.6,-0.98,2333
 PHX,goodwjo01,Jordan Goodwin,PG,21.2,1.5,2005
@@ -411,31 +412,31 @@ PHX,bouyeja01,Jamaree Bouyea,PG,9.0,0.63,702
 PHX,flemira01,Rasheer Fleming,PF,8.7,-5.72,724
 PHX,timmedr01,Drew Timme,PF,8.2,-2.26,238
 PHX,reathdu01,Duop Reath,C,6.5,-1.67,295
-PHX,peatko01,Koa Peat,PF,4.4,-2.18,62
-POR,avdijde01,Deni Avdija,SF,32.8,5.48,2948
-POR,camarto01,Toumani Camara,PF,31.8,-0.33,3512
-POR,lillada01,Damian Lillard,PG,29.9,1.07,538
+PHX,peatko01,Koa Peat,PF,4.4,-2.2,62
+POR,avdijde01,Deni Avdija,SF,32.9,5.31,2986
+POR,camarto01,Toumani Camara,PF,31.9,-0.59,3547
+POR,lillada01,Damian Lillard,PG,29.9,1.0,538
 POR,sharpsh01,Shaedon Sharpe,SG,29.4,-1.49,1471
-POR,moranja01,Ja Morant,PG,28.8,-1.03,860
-POR,holidjr01,Jrue Holiday,PG,28.5,2.11,2177
-POR,clingdo01,Donovan Clingan,C,27.4,3.24,2780
-POR,hendesc01,Scoot Henderson,PG,24.9,-3.5,1371
-POR,cissosi01,Sidy Cissoko,SF,23.8,-1.43,2078
-POR,williro04,Robert Williams,C,16.8,2.92,1323
-POR,krejcvi01,Vít Krejčí,PG,16.8,-2.4,1464
-POR,pottemi01,Micah Potter,C,13.0,-0.76,1054
-POR,carlsbr01,Branden Carlson,C,9.3,-3.01,624
-POR,kentja01,Jayson Kent,SF,9.0,-1.31,193
-POR,youngch01,Chris Youngblood,SG,8.7,-3.24,295
-POR,yangha01,Yang Hansen,C,7.7,-3.99,392
-POR,tonjejo01,John Tonje,SG,5.9,-2.46,72
+POR,moranja01,Ja Morant,PG,29.0,-0.95,894
+POR,holidjr01,Jrue Holiday,PG,28.5,2.05,2177
+POR,clingdo01,Donovan Clingan,C,27.4,3.25,2807
+POR,hendesc01,Scoot Henderson,PG,25.0,-3.58,1400
+POR,cissosi01,Sidy Cissoko,SF,23.8,-1.4,2102
+POR,krejcvi01,Vít Krejčí,PG,16.8,-2.43,1464
+POR,williro04,Robert Williams,C,16.7,2.24,1338
+POR,pottemi01,Micah Potter,C,12.6,-0.94,1055
+POR,kentja01,Jayson Kent,SF,9.6,-1.18,219
+POR,carlsbr01,Branden Carlson,C,9.3,-2.94,631
+POR,youngch01,Chris Youngblood,SG,8.3,-3.0,296
+POR,yangha01,Yang Hansen,C,7.7,-4.02,392
+POR,tonjejo01,John Tonje,SG,5.6,-2.1,73
 SAC,acuffda01,Darius Acuff Jr.,PG,37.0,-1.53,887
 SAC,murrake02,Keegan Murray,PF,32.8,-3.39,1302
 SAC,lavinza01,Zach LaVine,SG,32.4,-0.29,1784
 SAC,huntede01,De'Andre Hunter,SF,31.8,-3.32,1932
 SAC,sabondo01,Domantas Sabonis,C,31.0,0.47,1291
 SAC,raynama01,Maxime Raynaud,C,23.9,-0.52,2033
-SAC,achiupr01,Precious Achiuwa,C,23.3,-1.58,2227
+SAC,achiupr01,Precious Achiuwa,C,23.3,-1.64,2227
 SAC,blackle01,Leaky Black,SF,21.2,-1.27,780
 SAC,monkma01,Malik Monk,SG,18.0,-2.61,1684
 SAC,hayeski01,Killian Hayes,PG,17.7,-4.48,406
@@ -445,20 +446,20 @@ SAC,vincega01,Gabe Vincent,PG,15.1,-5.24,970
 SAC,karabal01,Alex Karaban,SF,9.6,-4.33,86
 SAC,mogbojo01,Jonathan Mogbo,PF,8.9,-2.19,321
 SAC,pedulse01,Sean Pedulla,PG,4.4,-3.08,31
-SAS,vassede01,Devin Vassell,SG,31.0,0.94,2794
-SAS,castlst01,Stephon Castle,SG,30.9,2.37,2821
-SAS,wembavi01,Victor Wembanyama,C,30.9,13.08,2626
-SAS,foxde01,De'Aaron Fox,PG,30.1,0.47,2883
-SAS,champju02,Julian Champagnie,SF,27.7,0.4,2988
+SAS,vassede01,Devin Vassell,SG,31.2,0.82,2830
+SAS,castlst01,Stephon Castle,SG,31.1,2.45,2857
+SAS,wembavi01,Victor Wembanyama,C,30.9,13.0,2657
+SAS,foxde01,De'Aaron Fox,PG,30.1,0.41,2883
+SAS,champju02,Julian Champagnie,SF,27.9,0.2,3021
 SAS,harpedy01,Dylan Harper,SG,27.5,1.94,2158
-SAS,harrito02,Tobias Harris,PF,26.6,0.78,1761
+SAS,harrito02,Tobias Harris,PF,26.2,1.04,1783
 SAS,johnske04,Keldon Johnson,PF,23.3,-1.31,2494
-SAS,barneha02,Harrison Barnes,PF,17.6,-2.17,2310
+SAS,barneha02,Harrison Barnes,PF,17.5,-2.26,2323
 SAS,kornelu01,Luke Kornet,C,16.7,0.66,1803
-SAS,bryanca01,Carter Bryant,PF,13.3,-3.0,1170
-SAS,mclaujo01,Jordan McLaughlin,PG,9.3,-0.04,477
-SAS,gilleja02,Ja'Kobi Gillespie,PG,8.8,0.12,53
-SAS,reedjta01,Tarris Reed Jr.,C,6.9,-3.94,104
+SAS,bryanca01,Carter Bryant,PF,13.7,-3.13,1196
+SAS,mclaujo01,Jordan McLaughlin,PG,9.5,0.29,492
+SAS,gilleja02,Ja'Kobi Gillespie,PG,9.0,-0.41,63
+SAS,reedjta01,Tarris Reed Jr.,C,7.6,-3.64,122
 SAS,jonesda06,David Jones García,SF,4.9,-2.61,89
 SAS,brownma05,Maliq Brown,PF,1.0,-1.91,2
 TOR,barnesc01,Scottie Barnes,PF,34.7,4.87,3352
@@ -478,17 +479,17 @@ TOR,jackstr02,Trayce Jackson-Davis,C,9.0,1.42,627
 TOR,bittlna01,Nate Bittle,C,9.0,-3.54,27
 TOR,mcculke01,Kevin McCullar Jr.,SF,7.4,-2.31,155
 TOR,bradlja02,Jaden Bradley,PG,5.2,-2.61,57
-UTA,georgke01,Keyonte George,PG,34.0,0.26,2678
+UTA,georgke01,Keyonte George,PG,34.0,0.19,2678
 UTA,markkla01,Lauri Markkanen,PF,32.3,1.07,1777
-UTA,peterda02,Darryn Peterson,SG,30.6,-0.85,826
+UTA,peterda02,Darryn Peterson,SG,30.6,-0.93,826
 UTA,baileac01,Ace Bailey,SF,29.8,-1.86,2814
 UTA,jacksja02,Jaren Jackson Jr.,C,28.3,-1.51,1575
 UTA,nurkiju01,Jusuf Nurkić,C,24.0,2.4,1251
 UTA,hayesja02,Jaxson Hayes,C,22.0,1.1,1749
 UTA,sensabr01,Brice Sensabaugh,SF,21.5,-0.5,2324
-UTA,mykhasv01,Svi Mykhailiuk,SF,21.1,-2.45,1600
+UTA,mykhasv01,Svi Mykhailiuk,SF,21.1,-2.51,1600
 UTA,colliis01,Isaiah Collier,PG,19.1,-1.67,1795
-UTA,thomaca02,Cam Thomas,SG,18.6,-2.61,969
+UTA,thomaca02,Cam Thomas,SG,18.6,-2.64,969
 UTA,greenjo02,Josh Green,SG,18.5,-2.64,1306
 UTA,okogijo01,Josh Okogie,SG,16.8,-3.52,1787
 UTA,bambamo01,Mo Bamba,C,15.8,-1.43,376
