@@ -426,423 +426,416 @@ window.PL_DATA = {
  "injuries": [
   {
    "team": "ATL",
+   "player": "Aaron Wiggins (Achilles tendinitis, ~Jan 10)",
+   "impact": 0.5,
+   "games_out": 9,
+   "games_missed": 1
+  },
+  {
+   "team": "ATL",
+   "player": "Mouhamed Gueye (foot, ~Jan 7)",
+   "impact": 0.6,
+   "games_out": 8,
+   "games_missed": 27
+  },
+  {
+   "team": "ATL",
+   "player": "CJ McCollum (calf, ~Dec 26)",
+   "impact": 0.7,
+   "games_out": 1,
+   "games_missed": 13
+  },
+  {
+   "team": "ATL",
+   "player": "Jalen Johnson (ankle sprain, ~Dec 26)",
+   "impact": 2.3,
+   "games_out": 1,
+   "games_missed": 6
+  },
+  {
+   "team": "ATL",
+   "player": "Asa Newell (toe surgery, ~Mar 17)",
+   "impact": 0.3,
+   "games_out": 41,
+   "games_missed": 22
+  },
+  {
+   "team": "ATL",
    "player": "Henri Veesaar (ACL, season)",
    "impact": 0.3,
    "games_out": 82,
-   "games_missed": 13
+   "games_missed": 27
   },
   {
-   "team": "ATL",
-   "player": "Mouhamed Gueye (foot, re-eval ~Dec 12)",
-   "impact": 0.6,
-   "games_out": 8,
+   "team": "BKN",
+   "player": "Nolan Traore (hamstring, ~Jan 27)",
+   "impact": 0.2,
+   "games_out": 19,
    "games_missed": 13
-  },
-  {
-   "team": "ATL",
-   "player": "Asa Newell (toe, ~Nov 20)",
-   "impact": 0.3,
-   "games_out": 2,
-   "games_missed": 8
   },
   {
    "team": "CHA",
-   "player": "Kon Knueppel (hamstring, re-eval ~Dec 12)",
+   "player": "Kon Knueppel (hamstring, ~Dec 23)",
    "impact": 2.5,
-   "games_out": 8,
-   "games_missed": 11
-  },
-  {
-   "team": "CHA",
-   "player": "Dennis Schroder (hamstring, re-eval ~Nov 25)",
-   "impact": 0.8,
-   "games_out": 4,
-   "games_missed": 3
+   "games_out": 1,
+   "games_missed": 26
   },
   {
    "team": "CHI",
-   "player": "Caleb Wilson (hand, 4–6 wks)",
-   "impact": 0.2,
-   "games_out": 10,
-   "games_missed": 1
-  },
-  {
-   "team": "CLE",
-   "player": "Evan Mobley (toe, out Nov 14)",
-   "impact": 2.2,
-   "games_out": 1,
-   "games_missed": 1
-  },
-  {
-   "team": "CLE",
-   "player": "Sam Merrill (elbow, ~Nov 16)",
-   "impact": 0.5,
+   "player": "Jalen Smith (calf, ~Dec 23)",
+   "impact": 0.8,
    "games_out": 1,
    "games_missed": 4
   },
   {
+   "team": "CHI",
+   "player": "Caleb Wilson (hand, ~Jan 2)",
+   "impact": 0.2,
+   "games_out": 5,
+   "games_missed": 18
+  },
+  {
+   "team": "CLE",
+   "player": "Nae'Qwan Tomlin (back, ~Jan 6)",
+   "impact": 0.2,
+   "games_out": 8,
+   "games_missed": 28
+  },
+  {
    "team": "DAL",
-   "player": "Dereck Lively II (foot, ~Nov 18)",
-   "impact": 1.5,
+   "player": "P.J. Washington (finger, ~Dec 26)",
+   "impact": 0.4,
    "games_out": 2,
+   "games_missed": 5
+  },
+  {
+   "team": "DET",
+   "player": "Cade Cunningham (knee, ~Dec 27)",
+   "impact": 3.6,
+   "games_out": 3,
    "games_missed": 12
   },
   {
-   "team": "DEN",
-   "player": "Julian Strawther (knee, ~Nov 29)",
-   "impact": 0.5,
-   "games_out": 7,
-   "games_missed": 10
-  },
-  {
    "team": "DET",
-   "player": "Isaiah Joe (hip, ~Nov 17)",
-   "impact": 0.8,
-   "games_out": 1,
-   "games_missed": 8
-  },
-  {
-   "team": "DET",
-   "player": "Jalen Duren (hamstring, re-eval ~Nov 24)",
-   "impact": 2.0,
-   "games_out": 5,
-   "games_missed": 9
-  },
-  {
-   "team": "GSW",
-   "player": "Stephen Curry (oblique tear, re-eval late Nov, ~Dec 12)",
-   "impact": 4.3,
-   "games_out": 8,
-   "games_missed": 3
-  },
-  {
-   "team": "GSW",
-   "player": "Brandon Williams (hamstring, ~Nov 22)",
-   "impact": 0.5,
+   "player": "Taurean Prince (knee scope, ~Dec 27)",
+   "impact": 0.2,
    "games_out": 3,
-   "games_missed": 3
+   "games_missed": 24
+  },
+  {
+   "team": "GSW",
+   "player": "Moses Moody (knee, ~Jan 15)",
+   "impact": 0.8,
+   "games_out": 12,
+   "games_missed": 27
+  },
+  {
+   "team": "GSW",
+   "player": "Jimmy Butler III (ACL, ~Jan 15)",
+   "impact": 3.0,
+   "games_out": 12,
+   "games_missed": 27
   },
   {
    "team": "GSW",
    "player": "Kristaps Porzingis (stepped away, indefinite)",
    "impact": 1.5,
-   "games_out": 25,
-   "games_missed": 13
-  },
-  {
-   "team": "GSW",
-   "player": "Moses Moody (patellar tendon, Dec–Jan)",
-   "impact": 0.8,
-   "games_out": 19,
-   "games_missed": 13
-  },
-  {
-   "team": "GSW",
-   "player": "Jimmy Butler III (ACL, Jan–Feb)",
-   "impact": 3.0,
-   "games_out": 31,
-   "games_missed": 13
+   "games_out": 11,
+   "games_missed": 27
   },
   {
    "team": "IND",
-   "player": "Tyrese Haliburton (hamstring, ~Nov 22)",
+   "player": "Tyrese Haliburton (hamstring, ~Jan 9)",
    "impact": 3.0,
-   "games_out": 3,
-   "games_missed": 9
+   "games_out": 10,
+   "games_missed": 19
   },
   {
    "team": "IND",
-   "player": "Johnny Furphy (knee, ~Jan)",
-   "impact": 0.3,
-   "games_out": 25,
-   "games_missed": 13
+   "player": "Quenton Jackson (foot, ~Mar 2)",
+   "impact": 0.4,
+   "games_out": 33,
+   "games_missed": 6
   },
   {
    "team": "IND",
    "player": "Ben Sheppard (meniscus surgery, ~Jan)",
    "impact": 0.3,
-   "games_out": 25,
-   "games_missed": 12
+   "games_out": 11,
+   "games_missed": 26
   },
   {
    "team": "LAC",
-   "player": "Brandon Ingram (Achilles, ~Nov 19)",
-   "impact": 1.5,
-   "games_out": 2,
-   "games_missed": 11
-  },
-  {
-   "team": "LAC",
-   "player": "Bradley Beal (knee, ~Nov 29)",
+   "player": "Bradley Beal (knee, ~Dec 31)",
    "impact": 1.0,
-   "games_out": 7,
-   "games_missed": 11
+   "games_out": 5,
+   "games_missed": 26
   },
   {
    "team": "LAC",
    "player": "Jordan Miller (rotator cuff, ~Mar)",
    "impact": 0.3,
-   "games_out": 53,
-   "games_missed": 11
+   "games_out": 38,
+   "games_missed": 26
   },
   {
    "team": "MEM",
-   "player": "Zach Edey (ankle, out Nov 14)",
-   "impact": 0.3,
-   "games_out": 1,
-   "games_missed": 2
+   "player": "Ty Jerome (hamstring, ~Jan 3)",
+   "impact": 2.1,
+   "games_out": 5,
+   "games_missed": 10
   },
   {
    "team": "MEM",
-   "player": "Quinten Post (concussion, out Nov 14)",
+   "player": "GG Jackson (foot fracture, ~Jan 18)",
    "impact": 0.2,
-   "games_out": 1,
+   "games_out": 13,
+   "games_missed": 17
+  },
+  {
+   "team": "MIL",
+   "player": "Myles Turner (MCL, ~Jan 12)",
+   "impact": 0.2,
+   "games_out": 10,
+   "games_missed": 10
+  },
+  {
+   "team": "MIN",
+   "player": "Donte DiVincenzo (Achilles, ~Jan 3)",
+   "impact": 1.0,
+   "games_out": 7,
+   "games_missed": 29
+  },
+  {
+   "team": "MIN",
+   "player": "Joan Beringer (knee, ~Dec 25)",
+   "impact": 0.7,
+   "games_out": 2,
    "games_missed": 4
   },
   {
-   "team": "MEM",
-   "player": "Scotty Pippen Jr. (back, ~Nov 21)",
-   "impact": 0.5,
-   "games_out": 4,
-   "games_missed": 7
-  },
-  {
-   "team": "MIA",
-   "player": "Klay Thompson (ankle, out Nov 14)",
-   "impact": 0.4,
-   "games_out": 1,
-   "games_missed": 1
-  },
-  {
-   "team": "MIA",
-   "player": "Pelle Larsson (illness, out Nov 14)",
+   "team": "NOP",
+   "player": "Bennedict Mathurin (foot, ~Dec 26)",
    "impact": 0.2,
+   "games_out": 2,
+   "games_missed": 16
+  },
+  {
+   "team": "NOP",
+   "player": "Karlo Matkovic (Achilles, ~Dec 26)",
+   "impact": 0.2,
+   "games_out": 2,
+   "games_missed": 9
+  },
+  {
+   "team": "NYK",
+   "player": "Landry Shamet (calf, ~Dec 23)",
+   "impact": 0.7,
    "games_out": 1,
    "games_missed": 1
   },
   {
-   "team": "MIN",
-   "player": "Anthony Edwards (knee scope, ~Dec 21)",
-   "impact": 3.5,
-   "games_out": 15,
-   "games_missed": 8
+   "team": "NYK",
+   "player": "Jalen Brunson (wrist, ~Dec 23)",
+   "impact": 1.8,
+   "games_out": 1,
+   "games_missed": 0
   },
   {
-   "team": "MIN",
-   "player": "Donte DiVincenzo (Achilles, ~Apr)",
-   "impact": 1.0,
-   "games_out": 67,
+   "team": "NYK",
+   "player": "Mohamed Diawara (calf, ~Dec 25)",
+   "impact": 0.2,
+   "games_out": 2,
    "games_missed": 12
   },
   {
-   "team": "NOP",
-   "player": "Dejounte Murray (ankle, ~Nov 20)",
-   "impact": 0.5,
-   "games_out": 3,
-   "games_missed": 4
-  },
-  {
-   "team": "NOP",
-   "player": "Trey Murphy III (knee, out Nov 14)",
-   "impact": 1.5,
-   "games_out": 1,
-   "games_missed": 4
-  },
-  {
-   "team": "NOP",
-   "player": "Yves Missi (knee, out Nov 14)",
-   "impact": 0.5,
-   "games_out": 1,
-   "games_missed": 11
-  },
-  {
-   "team": "NOP",
-   "player": "Trendon Watford (ankle, out Nov 14)",
+   "team": "NYK",
+   "player": "Jordan Clarkson (foot, ~Dec 23)",
    "impact": 0.2,
    "games_out": 1,
-   "games_missed": 7
-  },
-  {
-   "team": "NOP",
-   "player": "Bryce McGowens (elbow, out Nov 14)",
-   "impact": 0.2,
-   "games_out": 1,
-   "games_missed": 6
+   "games_missed": 15
   },
   {
    "team": "OKC",
-   "player": "Chet Holmgren (patellar tendon, ~Jan)",
-   "impact": 2.5,
-   "games_out": 25,
-   "games_missed": 10
+   "player": "Ajay Mitchell (ACL/MCL, season)",
+   "impact": 1.0,
+   "games_out": 82,
+   "games_missed": 2
   },
   {
    "team": "OKC",
-   "player": "Jalen Williams (fibula fracture, ~Mar)",
+   "player": "Jalen Williams (ankle, ~Mar 2)",
    "impact": 2.0,
-   "games_out": 53,
-   "games_missed": 10
+   "games_out": 33,
+   "games_missed": 24
+  },
+  {
+   "team": "OKC",
+   "player": "Thomas Sorber (knee scope, ~Jan 31)",
+   "impact": 0.3,
+   "games_out": 21,
+   "games_missed": 27
   },
   {
    "team": "OKC",
    "player": "Cason Wallace (shoulder surgery, ~Mar)",
    "impact": 1.0,
-   "games_out": 53,
-   "games_missed": 10
+   "games_out": 39,
+   "games_missed": 24
   },
   {
    "team": "OKC",
-   "player": "Thomas Sorber (knee, ~Nov 20)",
-   "impact": 0.3,
-   "games_out": 2,
-   "games_missed": 13
-  },
-  {
-   "team": "OKC",
-   "player": "Jaylin Williams (back, indefinite)",
-   "impact": 0.4,
-   "games_out": 3,
-   "games_missed": 6
-  },
-  {
-   "team": "ORL",
-   "player": "Paolo Banchero (high ankle, ~Nov 22)",
+   "player": "Chet Holmgren (patellar tendon, ~Jan)",
    "impact": 2.5,
-   "games_out": 3,
-   "games_missed": 10
+   "games_out": 11,
+   "games_missed": 24
   },
   {
    "team": "ORL",
-   "player": "Noah Penda (hamstring, ~Nov 18)",
+   "player": "Goga Bitadze (pectoral tendon, season)",
+   "impact": 0.4,
+   "games_out": 82,
+   "games_missed": 2
+  },
+  {
+   "team": "ORL",
+   "player": "Noah Penda (hamstring, ~Jan 6)",
    "impact": 0.3,
+   "games_out": 9,
+   "games_missed": 27
+  },
+  {
+   "team": "ORL",
+   "player": "Jonathan Isaac (knee, ~Dec 29)",
+   "impact": 0.2,
+   "games_out": 4,
+   "games_missed": 27
+  },
+  {
+   "team": "ORL",
+   "player": "Paolo Banchero (high ankle, ~Dec 23)",
+   "impact": 2.5,
    "games_out": 1,
-   "games_missed": 12
+   "games_missed": 25
   },
   {
-   "team": "PHI",
-   "player": "Dominick Barlow (back, ~Nov 18)",
-   "impact": 0.3,
-   "games_out": 2,
-   "games_missed": 13
-  },
-  {
-   "team": "PHI",
-   "player": "Adem Bona (back, re-eval ~Nov 18)",
-   "impact": 0.5,
-   "games_out": 2,
+   "team": "ORL",
+   "player": "Franz Wagner (ankle, ~Dec 23)",
+   "impact": 2.1,
+   "games_out": 1,
    "games_missed": 4
+  },
+  {
+   "team": "ORL",
+   "player": "Izaiyah Nelson (ankle surgery, ~Jan 1)",
+   "impact": 0.2,
+   "games_out": 6,
+   "games_missed": 27
+  },
+  {
+   "team": "PHI",
+   "player": "Joel Embiid (ankle sprain, ~Dec 29)",
+   "impact": 1.7,
+   "games_out": 4,
+   "games_missed": 7
   },
   {
    "team": "PHI",
    "player": "Ariel Hukporti (Achilles, season)",
    "impact": 0.2,
    "games_out": 82,
-   "games_missed": 13
+   "games_missed": 28
   },
   {
    "team": "PHX",
-   "player": "Mark Williams (shoulder, ~Feb)",
+   "player": "Mark Williams (shoulder, ~Feb 3)",
    "impact": 1.5,
-   "games_out": 36,
-   "games_missed": 11
+   "games_out": 21,
+   "games_missed": 27
   },
   {
    "team": "POR",
-   "player": "Ja Morant (hamstring, ~Dec 1)",
-   "impact": 1.5,
-   "games_out": 10,
-   "games_missed": 8
+   "player": "Damian Lillard (calf, fitness-to-play review, ~Jan 2)",
+   "impact": 1.3,
+   "games_out": 5,
+   "games_missed": 10
   },
   {
    "team": "POR",
    "player": "Vit Krejci (ankle surgery, ~Jan 12)",
    "impact": 0.5,
-   "games_out": 24,
-   "games_missed": 5
+   "games_out": 10,
+   "games_missed": 21
   },
   {
    "team": "POR",
    "player": "Shaedon Sharpe (meniscus, ~Mar)",
    "impact": 2.0,
-   "games_out": 53,
-   "games_missed": 12
+   "games_out": 37,
+   "games_missed": 28
   },
   {
    "team": "SAC",
    "player": "Ben Simmons (Achilles, season)",
    "impact": 0.3,
    "games_out": 82,
-   "games_missed": 12
+   "games_missed": 26
   },
   {
    "team": "SAS",
-   "player": "Tobias Harris (calf, ~Nov 19)",
-   "impact": 0.8,
-   "games_out": 2,
-   "games_missed": 13
-  },
-  {
-   "team": "SAS",
-   "player": "Jayden Quaintance (knee, ~Dec 3)",
+   "player": "Jayden Quaintance (knee, ~Jan 1)",
    "impact": 0.3,
-   "games_out": 9,
-   "games_missed": 13
+   "games_out": 6,
+   "games_missed": 29
+  },
+  {
+   "team": "SAS",
+   "player": "De'Aaron Fox (hamstring, ~Jan 6)",
+   "impact": 1.0,
+   "games_out": 8,
+   "games_missed": 7
+  },
+  {
+   "team": "SAS",
+   "player": "Keldon Johnson (hamstring, ~Jan 1)",
+   "impact": 0.2,
+   "games_out": 6,
+   "games_missed": 4
   },
   {
    "team": "TOR",
-   "player": "Kawhi Leonard (knee, ~Nov 23)",
-   "impact": 3.0,
-   "games_out": 4,
-   "games_missed": 10
-  },
-  {
-   "team": "UTA",
-   "player": "Lauri Markkanen (hand fracture, ~Jan 4)",
-   "impact": 1.7,
-   "games_out": 21,
-   "games_missed": 5
-  },
-  {
-   "team": "UTA",
-   "player": "Jusuf Nurkic (foot, re-eval ~Nov 20)",
-   "impact": 1.0,
+   "player": "Scottie Barnes (knee hyperextension, ~Dec 28)",
+   "impact": 3.4,
    "games_out": 3,
-   "games_missed": 13
+   "games_missed": 7
   },
   {
-   "team": "UTA",
-   "player": "Jaren Jackson Jr. (MCL, ~Dec 14)",
-   "impact": 1.5,
-   "games_out": 11,
-   "games_missed": 9
-  },
-  {
-   "team": "WAS",
-   "player": "Tristan Vukcevic (hip, ~Nov 16)",
-   "impact": 0.3,
-   "games_out": 1,
-   "games_missed": 13
+   "team": "TOR",
+   "player": "Kawhi Leonard (knee scope, ~Feb 26)",
+   "impact": 3.0,
+   "games_out": 31,
+   "games_missed": 25
   },
   {
    "team": "WAS",
-   "player": "Reece Beekman (AC joint, ~Dec 3)",
+   "player": "Tristan Vukcevic (hip, ~Dec 26)",
    "impact": 0.3,
-   "games_out": 8,
-   "games_missed": 12
+   "games_out": 2,
+   "games_missed": 28
   },
   {
    "team": "WAS",
    "player": "Justin Champagnie (foot, ~Feb 25)",
    "impact": 0.5,
-   "games_out": 44,
-   "games_missed": 9
+   "games_out": 30,
+   "games_missed": 24
   },
   {
    "team": "WAS",
    "player": "Jamir Watkins (ACL, ~Apr)",
    "impact": 0.3,
-   "games_out": 67,
-   "games_missed": 13
+   "games_out": 52,
+   "games_missed": 28
   }
  ],
  "moves": [
@@ -4249,9 +4242,9 @@ window.PL_DATA = {
    "2026-12-20",
    "ATL",
    "OKC",
-   114,
-   110,
-   0.623
+   113,
+   112,
+   0.507
   ],
   [
    "2026-12-20",
@@ -4259,15 +4252,15 @@ window.PL_DATA = {
    "WAS",
    114,
    111,
-   0.602
+   0.58
   ],
   [
    "2026-12-20",
    "BOS",
    "DET",
    114,
-   106,
-   0.727
+   105,
+   0.739
   ],
   [
    "2026-12-20",
@@ -4275,127 +4268,127 @@ window.PL_DATA = {
    "UTA",
    118,
    111,
-   0.713
+   0.688
   ],
   [
    "2026-12-20",
    "LAC",
    "IND",
-   111,
-   114,
-   0.429
+   112,
+   113,
+   0.459
   ],
   [
    "2026-12-20",
    "MEM",
    "PHX",
    116,
-   110,
-   0.686
+   111,
+   0.647
   ],
   [
    "2026-12-20",
    "MIA",
    "SAC",
-   121,
+   122,
    107,
-   0.854
+   0.861
   ],
   [
    "2026-12-20",
    "MIL",
    "GSW",
-   114,
-   113,
-   0.531
+   111,
+   117,
+   0.341
   ],
   [
    "2026-12-20",
    "NOP",
    "SAS",
-   106,
-   121,
-   0.135
+   107,
+   120,
+   0.178
   ],
   [
    "2026-12-20",
    "TOR",
    "HOU",
-   110,
-   116,
-   0.313
+   109,
+   117,
+   0.264
   ],
   [
    "2026-12-21",
    "BKN",
    "POR",
-   111,
-   114,
-   0.397
+   110,
+   115,
+   0.361
   ],
   [
    "2026-12-21",
    "CHA",
    "PHI",
-   108,
-   112,
-   0.354
+   109,
+   111,
+   0.421
   ],
   [
    "2026-12-21",
    "CLE",
    "NYK",
-   111,
    113,
-   0.441
+   112,
+   0.522
   ],
   [
    "2026-12-21",
    "LAC",
    "DEN",
-   110,
-   117,
-   0.297
+   111,
+   116,
+   0.328
   ],
   [
    "2026-12-21",
    "LAL",
    "IND",
    119,
-   108,
-   0.798
+   109,
+   0.785
   ],
   [
    "2026-12-21",
    "MIA",
    "CHI",
    120,
-   112,
-   0.74
+   111,
+   0.755
   ],
   [
    "2026-12-21",
    "MIN",
    "PHX",
-   116,
-   110,
-   0.679
+   117,
+   109,
+   0.734
   ],
   [
    "2026-12-21",
    "NOP",
    "MEM",
    111,
-   118,
-   0.282
+   117,
+   0.316
   ],
   [
    "2026-12-21",
    "ORL",
    "SAC",
-   116,
-   106,
-   0.784
+   115,
+   107,
+   0.747
   ],
   [
    "2026-12-21",
@@ -4403,71 +4396,71 @@ window.PL_DATA = {
    "MIL",
    122,
    104,
-   0.914
+   0.912
   ],
   [
    "2026-12-22",
    "GSW",
    "DAL",
-   110,
-   116,
-   0.326
+   113,
+   114,
+   0.486
   ],
   [
    "2026-12-22",
    "OKC",
    "DET",
-   110,
    112,
-   0.45
+   111,
+   0.526
   ],
   [
    "2026-12-22",
    "WAS",
    "TOR",
-   111,
-   114,
-   0.394
+   112,
+   113,
+   0.461
   ],
   [
    "2026-12-23",
    "ATL",
    "DET",
    112,
-   111,
-   0.513
+   110,
+   0.564
   ],
   [
    "2026-12-23",
    "BKN",
    "SAS",
    106,
-   119,
-   0.171
+   118,
+   0.19
   ],
   [
    "2026-12-23",
    "BOS",
    "POR",
-   116,
+   115,
    106,
-   0.782
+   0.759
   ],
   [
    "2026-12-23",
    "LAC",
    "GSW",
-   114,
    111,
-   0.583
+   114,
+   0.397
   ],
   [
    "2026-12-23",
    "LAL",
    "DEN",
-   118,
-   111,
-   0.689
+   117,
+   112,
+   0.678
   ],
   [
    "2026-12-23",
@@ -4475,7 +4468,7 @@ window.PL_DATA = {
    "TOR",
    116,
    109,
-   0.689
+   0.703
   ],
   [
    "2026-12-23",
@@ -4483,15 +4476,15 @@ window.PL_DATA = {
    "CHI",
    120,
    112,
-   0.74
+   0.736
   ],
   [
    "2026-12-23",
    "MIL",
    "MIN",
-   109,
-   118,
-   0.243
+   108,
+   119,
+   0.185
   ],
   [
    "2026-12-23",
@@ -4499,15 +4492,15 @@ window.PL_DATA = {
    "OKC",
    112,
    116,
-   0.38
+   0.364
   ],
   [
    "2026-12-23",
    "NYK",
    "UTA",
-   118,
-   105,
-   0.85
+   117,
+   106,
+   0.784
   ],
   [
    "2026-12-23",
@@ -4515,7 +4508,7 @@ window.PL_DATA = {
    "CHA",
    112,
    106,
-   0.7
+   0.664
   ],
   [
    "2026-12-23",
@@ -4523,7 +4516,7 @@ window.PL_DATA = {
    "HOU",
    110,
    115,
-   0.36
+   0.339
   ],
   [
    "2026-12-23",
@@ -4531,7 +4524,7 @@ window.PL_DATA = {
    "IND",
    116,
    111,
-   0.64
+   0.638
   ],
   [
    "2026-12-23",
@@ -4539,15 +4532,15 @@ window.PL_DATA = {
    "DAL",
    108,
    117,
-   0.261
+   0.245
   ],
   [
    "2026-12-23",
    "WAS",
    "CLE",
-   112,
-   116,
-   0.392
+   113,
+   115,
+   0.415
   ],
   [
    "2026-12-25",
@@ -4561,41 +4554,41 @@ window.PL_DATA = {
    "2026-12-25",
    "GSW",
    "DEN",
-   111,
-   117,
-   0.332
+   114,
+   115,
+   0.488
   ],
   [
    "2026-12-25",
    "LAL",
    "PHI",
-   116,
+   117,
    110,
-   0.665
+   0.706
   ],
   [
    "2026-12-25",
    "MIN",
    "OKC",
-   114,
-   110,
-   0.634
+   116,
+   109,
+   0.713
   ],
   [
    "2026-12-25",
    "NYK",
    "SAS",
-   108,
+   109,
    112,
-   0.371
+   0.409
   ],
   [
    "2026-12-26",
    "ATL",
    "CHA",
-   115,
-   105,
-   0.776
+   113,
+   107,
+   0.678
   ],
   [
    "2026-12-26",
@@ -4603,47 +4596,47 @@ window.PL_DATA = {
    "NOP",
    116,
    113,
-   0.567
+   0.57
   ],
   [
    "2026-12-26",
    "CHI",
    "DET",
-   110,
-   115,
-   0.356
+   109,
+   116,
+   0.291
   ],
   [
    "2026-12-26",
    "DAL",
    "PHX",
-   116,
-   110,
-   0.657
+   115,
+   111,
+   0.632
   ],
   [
    "2026-12-26",
    "LAC",
    "MEM",
-   108,
+   109,
    116,
-   0.265
+   0.302
   ],
   [
    "2026-12-26",
    "ORL",
    "TOR",
    112,
-   110,
-   0.551
+   109,
+   0.589
   ],
   [
    "2026-12-26",
    "UTA",
    "IND",
-   111,
-   116,
-   0.323
+   113,
+   114,
+   0.498
   ],
   [
    "2026-12-26",
@@ -4651,7 +4644,7 @@ window.PL_DATA = {
    "POR",
    110,
    115,
-   0.367
+   0.353
   ]
  ],
  "players": [
