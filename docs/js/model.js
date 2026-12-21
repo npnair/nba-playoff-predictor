@@ -4,7 +4,8 @@
 
   // Hand-picked starting values, replaced by the settings tuned on this season's games
   // (predictor/learn.py, shipped in data.js as PL_DATA.learned).
-  const DEFAULTS = { home_court: 2.5, logistic_scale: 7.0, last_share: 0.75, evidence_games: 7, form_half_life: 0 };
+  const DEFAULTS = { home_court: 2.5, logistic_scale: 7.0, last_share: 0.75, evidence_games: 7, form_half_life: 0,
+    schedule_weight: 0, h2h_games: 0 };
   const LEARNED = Object.assign({}, DEFAULTS, (global.PL_DATA && global.PL_DATA.learned && global.PL_DATA.learned.settings) || {});
 
   const GAMES = 82;
@@ -18,6 +19,7 @@
   const RECORD_SHARE = 0.2;   // share of the in-season result taken from W-L record, rest from margin
   const ROSTER_SHARE = 0.2;   // share of each team's rating taken from its current roster's player stats
   const ROSTER_SIZE = 10;     // players in the rotation that the roster rating counts
+  const WIN_POINTS = GAMES / (2 * WINS_PER_POINT);   // one game's win or loss, as points of margin
 
   const gamesPlayed = (t) => t.w + t.l;
   const gamesLeft = (t) => Math.max(0, GAMES - gamesPlayed(t));
@@ -85,6 +87,61 @@
     });
   }
 
+  const recordMargin = (t) => (t.w / gamesPlayed(t) - 0.5) * GAMES / WINS_PER_POINT;
+
+  // Points each team's schedule so far was harder (+) or easier (-) than average: the average record
+  // (as points of margin) of the opponents it has played, centered. Mirrors schedule_adjustment.
+  function scheduleAdjustment(teams, games) {
+    const out = teams.map(() => 0);
+    if (!games || !games.length) return out;
+    const idx = Object.fromEntries(teams.map((t, i) => [t.id, i]));
+    const rec = teams.map((t) => (gamesPlayed(t) ? recordMargin(t) : 0));
+    const total = teams.map(() => 0), count = teams.map(() => 0);
+    games.forEach((g) => {
+      if (!isPlayed(g)) return;
+      const h = idx[g.home], a = idx[g.away];
+      if (h === undefined || a === undefined) return;
+      total[h] += rec[a]; count[h] += 1;
+      total[a] += rec[h]; count[a] += 1;
+    });
+    const played = count.map((c) => c > 0);
+    if (!played.some(Boolean)) return out;
+    let sum = 0, n = 0;
+    teams.forEach((_, i) => { if (played[i]) { out[i] = total[i] / count[i]; sum += out[i]; n++; } });
+    const mean = sum / n;
+    teams.forEach((_, i) => { if (played[i]) out[i] -= mean; });
+    return out;
+  }
+
+  // One game as evidence, in points: mostly the margin, plus a little for winning.
+  const gameResult = (m) => (1 - RECORD_SHARE) * m + RECORD_SHARE * (m > 0 ? WIN_POINTS : -WIN_POINTS);
+
+  // Head-to-head edge for a over b. meetings: [a's margin, a was home] per game played. Misses against
+  // what the ratings expected, summed and divided by games + h2hGames. Mirrors h2h_edge.
+  function h2hEdge(meetings, ratingGap, h2hGames, homeCourt) {
+    if (!meetings.length || !(+h2hGames > 0)) return 0;
+    let miss = 0;
+    meetings.forEach(([m, home]) => { miss += gameResult(m) - (ratingGap + (home ? homeCourt : -homeCourt)); });
+    return miss / (meetings.length + +h2hGames);
+  }
+
+  // {"a|b": edge for a over b} for every pair that has met. ratings: {team: rating}
+  function h2hEdges(ratings, games, h2hGames, homeCourt = HOME_COURT) {
+    const meet = {};
+    (games || []).forEach((g) => {
+      if (!isPlayed(g)) return;
+      const m = g.home_pts - g.away_pts;
+      (meet[`${g.home}|${g.away}`] = meet[`${g.home}|${g.away}`] || []).push([m, true]);
+      (meet[`${g.away}|${g.home}`] = meet[`${g.away}|${g.home}`] || []).push([-m, false]);
+    });
+    const out = {};
+    Object.entries(meet).forEach(([key, m]) => {
+      const [a, b] = key.split("|");
+      if (a in ratings && b in ratings) out[key] = h2hEdge(m, ratings[a] - ratings[b], h2hGames, homeCourt);
+    });
+    return out;
+  }
+
   // Healthy-roster strength from player BPM: top-10 rotation, minutes scaled to five on the floor,
   // centered on the league. null when there is no player data. Mirrors roster_ratings in model.py.
   function rosterRatings(teams, players) {
@@ -111,10 +168,12 @@
     const k = +s.evidenceGames;
     const roster = rosterRatings(teams, players);
     const form = formAdjustment(teams, games, s.formHalfLife == null ? LEARNED.form_half_life : s.formHalfLife);
+    const sw = s.scheduleWeight == null ? +LEARNED.schedule_weight : +s.scheduleWeight;
+    const sos = scheduleAdjustment(teams, games);
     return teams.map((t, i) => {
       const prior = raw[i] - mean;
       const gp = gamesPlayed(t);
-      const observed = observedMargin(t) + (gp > 0 ? form[i] : 0);
+      const observed = gp > 0 ? observedMargin(t) + form[i] + sw * sos[i] : observedMargin(t);
       const blended = (prior * k + observed * gp + healthyBonus(t, injuries)) / (k + gp);
       return {
         prior,
@@ -204,15 +263,16 @@
   }
 
   // ratings: {team: healthy rating}; pen: {team: [points missing in its g-th remaining game]}
-  function predictGames(ratings, pen, games, start, days = WEEK_DAYS) {
+  function predictGames(ratings, pen, games, start, days = WEEK_DAYS, h2hGames = LEARNED.h2h_games) {
     const end = weekEnd(start, days);
     const [league, extra] = teamScoring(games);
     const idx = remainingIndex(games);
+    const edges = h2hEdges(ratings, games, h2hGames);
     return games.slice().sort(byDateHome).filter((g) => !isPlayed(g) && g.date >= start && g.date <= end).map((g) => {
       const [gh, ga] = idx[`${g.date}|${g.home}|${g.away}`];
       const ph_ = pen[g.home], pa_ = pen[g.away];
       const eh = ratings[g.home] - ph_[Math.min(gh, ph_.length - 1)];
-      const ea = ratings[g.away] - pa_[Math.min(ga, pa_.length - 1)];
+      const ea = ratings[g.away] - pa_[Math.min(ga, pa_.length - 1)] - (edges[`${g.away}|${g.home}`] || 0);
       const margin = eh - ea + HOME_COURT;
       const total = 2 * league + ((extra[g.home] || 0) + (extra[g.away] || 0)) / 2;
       let ph = Math.round(total / 2 + margin / 2), pa = Math.round(total / 2 - margin / 2);
@@ -246,10 +306,30 @@
     return "";
   }
 
+  // Unplayed games as [home index, away index, home's game number, away's game number], date order.
+  // null when the schedule doesn't match the standings, so the simulation falls back to random
+  // opponents. Mirrors remaining_schedule.
+  function remainingSchedule(teams, games) {
+    if (!games || !games.length) return null;
+    const idx = Object.fromEntries(teams.map((t, i) => [t.id, i]));
+    const seen = teams.map(() => 0), out = [];
+    for (const g of games.filter((g) => !isPlayed(g)).sort(byDateHome)) {
+      const h = idx[g.home], a = idx[g.away];
+      if (h === undefined || a === undefined) return null;
+      out.push([h, a, seen[h], seen[a]]);
+      seen[h]++; seen[a]++;
+    }
+    return teams.every((t, i) => seen[i] === gamesLeft(t)) ? out : null;
+  }
+
   function simulate(teams, injuries, moves, s, rand = Math.random, players = null, games = null) {
     const R = ratings(teams, moves, s, injuries, players, games);
     const P = penalties(teams, injuries);
     const n = teams.length, N = +s.sims;
+    const h2hGames = s.h2hGames == null ? LEARNED.h2h_games : s.h2hGames;
+    const edgeBy = h2hEdges(Object.fromEntries(teams.map((t, i) => [t.id, R[i].rating])), games, h2hGames);
+    const edge = teams.map((a) => teams.map((b) => edgeBy[`${a.id}|${b.id}`] || 0));
+    const schedule = remainingSchedule(teams, games);
     const tally = teams.map(() => ({ top6: 0, playIn: 0, playoffs: 0, seed: 0, wins: 0 }));
     const strength = new Float64Array(n);
     const wins = new Float64Array(n);
@@ -260,16 +340,24 @@
     for (let sim = 0; sim < N; sim++) {
       for (let i = 0; i < n; i++) strength[i] = R[i].rating + gauss(rand) * R[i].sd;
 
-      for (let i = 0; i < n; i++) {
-        let w = teams[i].w;
-        for (let g = 0; g < left[i]; g++) {
-          let o = (rand() * (n - 1)) | 0;
-          if (o >= i) o++;
-          if (rand() < winProb(strength[i] - P[i][g], strength[o] - P[o][g], rand() < 0.5)) w++;
+      if (schedule) {          // the real remaining schedule, each game played once
+        for (let i = 0; i < n; i++) wins[i] = teams[i].w;
+        for (const [h, a, gh, ga] of schedule) {
+          if (rand() < winProb(strength[h] - P[h][gh] + edge[h][a], strength[a] - P[a][ga], true)) wins[h]++;
+          else wins[a]++;
         }
-        wins[i] = w;
-        tally[i].wins += w;
+      } else {                 // no usable schedule: random opponents
+        for (let i = 0; i < n; i++) {
+          let w = teams[i].w;
+          for (let g = 0; g < left[i]; g++) {
+            let o = (rand() * (n - 1)) | 0;
+            if (o >= i) o++;
+            if (rand() < winProb(strength[i] - P[i][g] + edge[i][o], strength[o] - P[o][g], rand() < 0.5)) w++;
+          }
+          wins[i] = w;
+        }
       }
+      for (let i = 0; i < n; i++) tally[i].wins += wins[i];
 
       for (const conf of ["West", "East"]) {
         const seeded = [];
@@ -303,7 +391,7 @@
   }
 
   global.PL_MODEL = {
-    DEFAULTS, LEARNED, HOME_COURT, formAdjustment, GAMES, gamesPlayed, gamesLeft, blendWeights, moveTotal, components, healthyBonus, observedMargin, rosterRatings, nextGameDay, weekEnd, teamScoring, predictGames, grade, isPlayed, rosterShare, ROSTER_SHARE, ratings,
+    DEFAULTS, LEARNED, HOME_COURT, formAdjustment, scheduleAdjustment, gameResult, h2hEdge, h2hEdges, remainingSchedule, GAMES, gamesPlayed, gamesLeft, blendWeights, moveTotal, components, healthyBonus, observedMargin, rosterRatings, nextGameDay, weekEnd, teamScoring, predictGames, grade, isPlayed, rosterShare, ROSTER_SHARE, ratings,
     penalties, winProb, simulate, injuryWinsLost, clinchStatus,
   };
 })(typeof window !== "undefined" ? window : globalThis);

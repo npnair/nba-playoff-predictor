@@ -1,14 +1,17 @@
 """Playoff bracket: who wins each series, and in how many games.
 
-Each matchup's expected margin (points per game on a neutral court) blends three estimates:
+Each matchup's expected margin (points per game on a neutral court) blends two estimates and adds
+the head-to-head edge:
 
-  team strength   50%  the predictor's end-of-season rating, after injuries
+  team strength   70%  the predictor's end-of-season rating, after injuries
   starting five   30%  each team's five starters compared position by position (Box Plus/Minus,
                        played at 36 minutes a night as playoff rotations tighten), with each player's
                        BPM moved up or down by how he has played in past playoffs compared with the
                        regular season (predictor/playoff_history.py)
-  season series   20%  results of the two teams' games against each other, adjusted for home court
-                       and blended with team strength until enough games exist (4 games of weight)
+  head-to-head    +    how much better one team did than expected in their games this season, wins
+                       included, the same edge the regular-season model uses (model.h2h_edge). The
+                       more games they've played, the more it counts. The daily tuning sets its
+                       weight and can switch it off.
 
 Series odds then come from playing out a best-of-seven game by game with home court in the
 2-2-1-1-1 format. docs/js/playoffs.js implements the same model for the web page; keep them in sync.
@@ -21,10 +24,10 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-from .model import HOME_COURT, LOGISTIC_SCALE
+from .model import HOME_COURT, LEARNED, LOGISTIC_SCALE, h2h_edge
 
-WEIGHTS = {"rating": 0.50, "lineup": 0.30, "h2h": 0.20}
-H2H_PRIOR_GAMES = 4          # a season series counts like this many games of team-strength evidence
+WEIGHTS = {"rating": 0.70, "lineup": 0.30}
+H2H_GAMES = float(LEARNED["h2h_games"])   # head-to-head shrinkage in games (0 = off)
 STARTER_MINUTES = 36         # playoff starters' minutes per game
 PRIOR_MINUTES = 250          # player BPM is shrunk toward replacement level (-2) by this many minutes
 PRIOR_BPM = -2.0
@@ -138,9 +141,10 @@ def season_series(games: list[dict], a: str, b: str) -> tuple[list[dict], int]:
     return played, scheduled
 
 
-def h2h_estimate(played: list[dict], rating_gap: float) -> float:
-    adjusted = sum(g["margin"] - (HOME_COURT if g["a_home"] else -HOME_COURT) for g in played)
-    return (adjusted + H2H_PRIOR_GAMES * rating_gap) / (len(played) + H2H_PRIOR_GAMES)
+def h2h_estimate(played: list[dict], rating_gap: float, h2h_games: float | None = None) -> float:
+    """Head-to-head edge for a over b, in points per game (0 if they haven't met or it's off)."""
+    k = H2H_GAMES if h2h_games is None else h2h_games
+    return h2h_edge([(g["margin"], g["a_home"]) for g in played], rating_gap, k, HOME_COURT)
 
 
 # ------------------------------------------------------------------ matchups and series
@@ -165,7 +169,7 @@ def matchup(ctx: Context, a: str, b: str) -> dict:
     lineup_gap = lineup_value(fa) - lineup_value(fb) if len(fa) == 5 and len(fb) == 5 else rating_gap
     played, scheduled = season_series(ctx.games, a, b)
     h2h = h2h_estimate(played, rating_gap)
-    margin = WEIGHTS["rating"] * rating_gap + WEIGHTS["lineup"] * lineup_gap + WEIGHTS["h2h"] * h2h
+    margin = WEIGHTS["rating"] * rating_gap + WEIGHTS["lineup"] * lineup_gap + h2h
     slots = [{"slot": s, "a": pa, "b": pb, "edge": round(playoff_bpm(pa) - playoff_bpm(pb), 2)}
              for s, pa, pb in zip(SLOTS, fa, fb)]
     return {"a": a, "b": b, "rating_gap": rating_gap, "lineup_gap": lineup_gap, "h2h": h2h,

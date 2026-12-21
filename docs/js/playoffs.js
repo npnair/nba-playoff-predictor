@@ -6,8 +6,10 @@
   const LEARNED = (global.PL_DATA && global.PL_DATA.learned && global.PL_DATA.learned.settings) || {};
   const HOME_COURT = LEARNED.home_court != null ? +LEARNED.home_court : 2.5;
   const LOGISTIC_SCALE = LEARNED.logistic_scale != null ? +LEARNED.logistic_scale : 7.0;
-  const WEIGHTS = { rating: 0.5, lineup: 0.3, h2h: 0.2 };
-  const H2H_PRIOR_GAMES = 4;
+  const WEIGHTS = { rating: 0.7, lineup: 0.3 };   // plus the head-to-head edge, added on top
+  const H2H_GAMES = LEARNED.h2h_games != null ? +LEARNED.h2h_games : 0;   // shrinkage in games, 0 = off
+  const WIN_POINTS = 82 / (2 * 2.7);   // one game's win or loss as points (model.js WIN_POINTS)
+  const RECORD_SHARE = 0.2;
   const STARTER_MINUTES = 36;
   const SLOTS = ["PG", "SG", "SF", "PF", "C"];
   const POS_NUMBER = { PG: 1, G: 1.5, SG: 2, GF: 2.5, SF: 3, F: 3.5, PF: 4, FC: 4.5, C: 5 };
@@ -60,9 +62,16 @@
     });
     return { played, scheduled };
   }
-  function h2hEstimate(played, ratingGap) {
-    const adjusted = played.reduce((s, g) => s + g.margin - (g.a_home ? HOME_COURT : -HOME_COURT), 0);
-    return (adjusted + H2H_PRIOR_GAMES * ratingGap) / (played.length + H2H_PRIOR_GAMES);
+  // Head-to-head edge for a over b, the same as model.js h2hEdge: each game's result (mostly margin,
+  // a little for the win) against what the ratings expected, summed over games + H2H_GAMES.
+  function h2hEstimate(played, ratingGap, h2hGames = H2H_GAMES) {
+    if (!played.length || !(+h2hGames > 0)) return 0;
+    let miss = 0;
+    played.forEach((g) => {
+      const result = (1 - RECORD_SHARE) * g.margin + RECORD_SHARE * (g.margin > 0 ? WIN_POINTS : -WIN_POINTS);
+      miss += result - (ratingGap + (g.a_home ? HOME_COURT : -HOME_COURT));
+    });
+    return miss / (played.length + +h2hGames);
   }
 
   // ---------- matchups and series ----------
@@ -77,7 +86,7 @@
     const lineupGap = fa.length === 5 && fb.length === 5 ? lineupValue(fa) - lineupValue(fb) : ratingGap;
     const { played, scheduled } = seasonSeries(ctx.games, a, b);
     const h2h = h2hEstimate(played, ratingGap);
-    const margin = WEIGHTS.rating * ratingGap + WEIGHTS.lineup * lineupGap + WEIGHTS.h2h * h2h;
+    const margin = WEIGHTS.rating * ratingGap + WEIGHTS.lineup * lineupGap + h2h;
     const slots = SLOTS.map((slot, k) => fa[k] && fb[k] ? { slot, a: fa[k], b: fb[k], edge: playoffBpm(fa[k]) - playoffBpm(fb[k]) } : null).filter(Boolean);
     return { a, b, ratingGap, lineupGap, h2h, margin, slots, played, scheduled,
              slotsWon: slots.filter((s) => s.edge > 0).length };
@@ -146,7 +155,7 @@
   }
 
   global.PL_PLAYOFFS = {
-    WEIGHTS, SLOTS, HOME_COURT, posNumber, normalize, injuryName, matchesInjury, outForPlayoffs, startingFive,
+    WEIGHTS, H2H_GAMES, SLOTS, HOME_COURT, posNumber, normalize, injuryName, matchesInjury, outForPlayoffs, startingFive,
     playoffBpm, lineupValue, seasonSeries, h2hEstimate, makeContext, matchup, gameProb, seriesOutcomes, seriesPick,
     playSeries, playGame, conferenceBracket, fullBracket,
   };

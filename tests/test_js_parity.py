@@ -47,7 +47,13 @@ def summarize(b):
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
-def test_js_and_python_brackets_match():
+@pytest.mark.parametrize("h2h_games", [0, 15])
+def test_js_and_python_brackets_match(h2h_games, monkeypatch):
+    import predictor.playoffs as playoffs
+    monkeypatch.setattr(playoffs, "H2H_GAMES", float(h2h_games))
+    learned = json.loads(LEARNED)
+    learned.setdefault("settings", {})["h2h_games"] = h2h_games
+    prelude = f"globalThis.PL_DATA = {{ learned: {json.dumps(learned)} }};"
     ratings, players, games, injuries, wins = fixture()
     left = {t: 60 for t in ratings}
     py = summarize(full_bracket(Context(ratings, players, games, out_for_playoffs(players, injuries, left)), WEST, EAST, wins))
@@ -55,7 +61,7 @@ def test_js_and_python_brackets_match():
     payload = json.dumps({"ratings": ratings, "players": players, "games": games, "wins": wins, "left": left,
                           "injuries": [{"team": j.team, "player": j.player, "games_out": j.games_out} for j in injuries],
                           "west": WEST, "east": EAST})
-    script = PRELUDE + f"""
+    script = prelude + f"""
       require({json.dumps(str(ROOT / 'docs/js/playoffs.js'))});
       const P = globalThis.PL_PLAYOFFS, d = JSON.parse(require('fs').readFileSync(0, 'utf8'));
       const ctx = P.makeContext(d.ratings, d.players, d.games, P.outForPlayoffs(d.players, d.injuries, d.left));
@@ -83,13 +89,14 @@ def test_js_and_python_ratings_match_with_injuries():
 
     teams, injuries, moves = load_all()
     players, games = load_players(), load_games()
-    s = Settings(form_half_life=8)   # exercise the recent-form weighting too
+    s = Settings(form_half_life=8, schedule_weight=1.0)   # exercise recent form and opponent strength too
     py_r = team_ratings(teams, moves, s, injuries, players, games)[0]
     py_inj = [injury_wins_lost(t, injuries, s.evidence_games, roster_share(players)) for t in teams]
     payload = json.dumps({"teams": [asdict(t) for t in teams], "injuries": [asdict(j) for j in injuries],
                           "moves": [asdict(m) for m in moves], "k": s.evidence_games, "players": players,
                           "games": games,
                           "s": {"weightLast": s.weight_last, "weightLine": s.weight_line, "formHalfLife": s.form_half_life,
+                                "scheduleWeight": s.schedule_weight,
                                 "weightPreseason": s.weight_preseason, "evidenceGames": s.evidence_games}})
     script = PRELUDE + f"""
       require({json.dumps(str(ROOT / 'docs/js/model.js'))});
@@ -126,3 +133,39 @@ def test_js_and_python_week_predictions_match():
     assert js["start"] == start
     keys = ["date", "home", "away", "pred_home", "pred_away", "home_win_prob"]
     assert [{k: g[k] for k in keys} for g in js["preds"]] == [{k: g[k] for k in keys} for g in py]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_js_and_python_schedule_and_head_to_head_match():
+    """Opponent strength, head-to-head edges, the remaining schedule and week picks with head-to-head
+    switched on must match between docs/js/model.js and the Python model."""
+    from predictor.data_io import load_all, load_games
+    from predictor.model import h2h_edges, remaining_schedule, schedule_adjustment
+    from predictor.weekly import model_inputs, next_game_day, predict_games
+    from dataclasses import asdict
+
+    teams, _, _ = load_all()
+    games = load_games()
+    ratings, pen = model_inputs()
+    start = next_game_day(games)
+    py = {"sos": list(schedule_adjustment(teams, games)),
+          "edges": {f"{a}|{b}": e for (a, b), e in h2h_edges(ratings, games, 15).items()},
+          "sched": [list(x) for x in remaining_schedule(teams, games)],
+          "preds": [[p["home"], p["away"], p["pred_home"], p["pred_away"], p["home_win_prob"]]
+                    for p in (predict_games(ratings, pen, games, start, h2h_games=15) if start else [])]}
+    payload = json.dumps({"teams": [asdict(t) for t in teams], "games": games, "ratings": ratings, "pen": pen,
+                          "start": start})
+    script = PRELUDE + f"""
+      require({json.dumps(str(ROOT / 'docs/js/model.js'))});
+      const M = globalThis.PL_MODEL, d = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+      const preds = d.start ? M.predictGames(d.ratings, d.pen, d.games, d.start, 7, 15) : [];
+      console.log(JSON.stringify({{ sos: M.scheduleAdjustment(d.teams, d.games), edges: M.h2hEdges(d.ratings, d.games, 15),
+        sched: M.remainingSchedule(d.teams, d.games),
+        preds: preds.map((p) => [p.home, p.away, p.pred_home, p.pred_away, p.home_win_prob]) }}));
+    """
+    js = json.loads(subprocess.run(["node", "-e", script], input=payload, capture_output=True, text=True, check=True).stdout)
+    assert js["sos"] == pytest.approx(py["sos"], abs=1e-9)
+    assert js["edges"].keys() == py["edges"].keys() and any(abs(v) > 0.1 for v in py["edges"].values())
+    assert [js["edges"][k] for k in py["edges"]] == pytest.approx(list(py["edges"].values()), abs=1e-9)
+    assert js["sched"] == py["sched"]
+    assert js["preds"] == py["preds"]

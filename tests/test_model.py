@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 
 from predictor.data_io import Injury, Move, load_all, validate
-from predictor.model import Settings, clinch_status, injury_wins_lost, simulate, team_ratings
+from predictor.model import (Settings, clinch_status, h2h_edges, injury_wins_lost, remaining_schedule,
+                             schedule_adjustment, simulate, team_ratings)
 
 
 @pytest.fixture(scope="module")
@@ -163,3 +164,77 @@ def test_roster_rating_uses_player_stats(data):
     assert abs(r.mean()) < 1e-9 and 0 < ROSTER_SHARE < 0.5
     # No player data: same as before roster ratings existed
     assert roster_ratings(teams, []) is None
+
+
+# ---------------------------------------------------------------- opponent strength and head-to-head
+def two_team_games(teams, a, b, margins, start=1):
+    return [{"date": f"2026-11-{start + k:02d}", "home": a, "away": b, "home_pts": 100 + m, "away_pts": 100}
+            for k, m in enumerate(margins)]
+
+
+def test_schedule_adjustment_credits_tougher_opponents(data):
+    teams = data[0]
+    ix = {t.id: i for i, t in enumerate(teams)}
+    best = max(teams, key=lambda t: t.w / t.games_played)
+    worst = min(teams, key=lambda t: t.w / t.games_played)
+    pick = next(t for t in teams if t.id not in (best.id, worst.id))
+    other = next(t for t in teams if t.id not in (best.id, worst.id, pick.id))
+    games = two_team_games(teams, pick.id, best.id, [0, 0]) + two_team_games(teams, other.id, worst.id, [0, 0], 5)
+    sos = schedule_adjustment(teams, games)
+    assert sos[ix[pick.id]] > sos[ix[other.id]]        # faced the best record, the other faced the worst
+    assert abs(sos[[ix[t] for t in (pick.id, other.id, best.id, worst.id)]].sum()) < 1e-9
+
+
+def test_opponent_strength_moves_ratings_only_when_switched_on(data):
+    teams, injuries, moves = data
+    from predictor.data_io import load_games
+    games = load_games()
+    off = team_ratings(teams, moves, Settings(schedule_weight=0), injuries, None, games)[0]
+    on = team_ratings(teams, moves, Settings(schedule_weight=1), injuries, None, games)[0]
+    sos = schedule_adjustment(teams, games)
+    assert np.corrcoef(on - off, sos)[0, 1] > 0.99      # harder schedule, higher rating
+
+
+def test_head_to_head_edges_are_mirror_images_and_grow_with_meetings(data):
+    ratings = {"A": 0.0, "B": 0.0}
+    once = h2h_edges(ratings, two_team_games(None, "A", "B", [10]), 15, home_court=2.0)
+    thrice = h2h_edges(ratings, two_team_games(None, "A", "B", [10, 10, 10]), 15, home_court=2.0)
+    assert once[("A", "B")] == pytest.approx(-once[("B", "A")])
+    assert 0 < once[("A", "B")] < thrice[("A", "B")]
+    assert h2h_edges(ratings, two_team_games(None, "A", "B", [10]), 0) == {("A", "B"): 0.0, ("B", "A"): 0.0}
+
+
+def test_simulation_plays_the_real_schedule(data):
+    teams, injuries, moves = data
+    from predictor.data_io import load_games
+    games = load_games()
+    sched = remaining_schedule(teams, games)
+    assert sched is not None and len(sched) == sum(t.games_left for t in teams) // 2
+    res = simulate(teams, injuries, moves, Settings(sims=300, seed=4), None, games)
+    # Every scheduled game has exactly one winner, so total wins are exact, not just close
+    assert sum(r["proj_wins"] for r in res) == pytest.approx(sum(t.w for t in teams) + len(sched), abs=0.5)
+
+
+def test_simulation_falls_back_when_schedule_does_not_match(data):
+    teams, injuries, moves = data
+    from predictor.data_io import load_games
+    games = [g for g in load_games() if g["home_pts"] is not None]   # no unplayed games
+    assert remaining_schedule(teams, games) is None
+    assert len(simulate(teams, injuries, moves, Settings(sims=100, seed=5), None, games)) == 30
+
+
+def test_head_to_head_shifts_the_season_projection(data, monkeypatch):
+    """The simulation applies a head-to-head edge to the remaining games between those two teams."""
+    import predictor.model as model
+    teams, injuries, moves = data
+    from predictor.data_io import load_games
+    games = load_games()
+    nxt = next(g for g in sorted(games, key=lambda g: g["date"]) if g["home_pts"] is None)
+    h, a = nxt["home"], nxt["away"]
+    s = Settings(sims=3000, seed=6)
+    monkeypatch.setattr(model, "h2h_edges", lambda *args, **kw: {})
+    base = by_id(simulate(teams, injuries, moves, s, None, games))
+    monkeypatch.setattr(model, "h2h_edges", lambda *args, **kw: {(h, a): 10.0, (a, h): -10.0})
+    edged = by_id(simulate(teams, injuries, moves, s, None, games))
+    assert edged[h]["proj_wins"] > base[h]["proj_wins"]
+    assert edged[a]["proj_wins"] < base[a]["proj_wins"]

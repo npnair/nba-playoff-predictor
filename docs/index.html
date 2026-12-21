@@ -101,9 +101,9 @@
     <h2>How it predicts</h2>
     <div class="method">
       <div><h3>1. Build a preseason rating</h3><p>Three views of each team, in points of margin per game: last season's net rating shrunk 30% toward zero plus offseason moves, the win total line converted at 2.7 wins per point, and preseason record (smoothed heavily). The sliders set the mix.</p></div>
-      <div><h3>2. Blend in 2026–27 games</h3><p>Once games are played, actual point differential is mixed in. With the evidence setting at 25, a team 25 games in is rated half on the preseason rating and half on its real margin.</p></div>
+      <div><h3>2. Blend in 2026–27 games</h3><p>Once games are played, actual point differential is mixed in. With the evidence setting at 25, a team 25 games in is rated half on the preseason rating and half on its real margin. Results can also be adjusted for opponent strength, crediting a team whose opponents have had better records. The daily tuning decides how much, or whether, that applies.</p></div>
       <div><h3>3. Apply injuries game by game</h3><p>For each remaining game, the team plays below its rating by the impact of every player still out. Opponents' injuries count too.</p></div>
-      <div><h3>4. Play out and seed</h3><p>Each game goes to a random opponent with home court worth 2.5 points. Teams are ranked by wins, then 7 vs 8 and 9 vs 10 play in, and the 7/8 loser hosts the 9/10 winner for the last spot.</p></div>
+      <div><h3>4. Play out and seed</h3><p>Every remaining game is played on the real schedule, with home court for the host. When two teams have already met, how much better one did than expected in those games can shift their next meeting, and more meetings count for more. The daily tuning sets that weight and switches it off when it doesn't help. Teams are ranked by wins, then 7 vs 8 and 9 vs 10 play in, and the 7/8 loser hosts the 9/10 winner for the last spot.</p></div>
       <div><h3>Clinched and Out</h3><p>Clinched means no more than five conference rivals can still reach this team's win total. Out means ten rivals already have more wins than it can reach. Tiebreakers are ignored.</p></div>
       <div><h3>Known overlap</h3><p>The win total line already prices injuries reported before mid-October, so long absences count partly twice. Impacts are kept moderate to offset that.</p></div>
     </div>
@@ -156,9 +156,9 @@
     <section class="panel">
       <h2>How a series is picked</h2>
       <div class="method">
-        <div><h3>Team strength · 50%</h3><p>Each team's rating from the standings model, after injuries expected to last into the playoffs. It's the best single predictor of who wins a series.</p></div>
+        <div><h3>Team strength · 70%</h3><p>Each team's rating from the standings model, after injuries expected to last into the playoffs. It's the best single predictor of who wins a series.</p></div>
         <div><h3>Starting five · 30%</h3><p>Each team's five most-played healthy players, lined up point guard to center and compared slot by slot on Box Plus/Minus. Rotations shorten in the playoffs, so the starters' edge is counted at 36 minutes a night.</p></div>
-        <div><h3>Season series · 20%</h3><p>The two teams' games against each other this season, adjusted for home court. Three or four games is a small sample, so they're blended with team strength as if team strength were worth four more games.</p></div>
+        <div><h3>Head-to-head · added on top</h3><p>The two teams' games against each other this season: how much better than expected each team did, adjusted for home court, with a little extra for each win. The more games they've played, the more it counts. It's the same rule the regular season uses, and the daily tuning can turn it off when it isn't making picks more accurate.</p></div>
         <div><h3>Series length</h3><p>The combined edge sets each game's odds, with 2.5 points of home court in a 2-2-1-1-1 format. Playing out every possible series gives the chance of each result, and the bracket shows the winner's most likely number of games.</p></div>
         <div><h3>Seeding and play-in</h3><p>Seeds follow the projected standings on the first tab. Seeds 7 through 10 go through a single-game play-in decided the same way. The Finals home court goes to the team with more projected wins.</p></div>
         <div><h3>Limits</h3><p>Player Box Plus/Minus comes from the box score, so it misses some defensive value. Early in the season most player numbers still lean on last season. Change the inputs on the Standings tab and the bracket updates with them.</p></div>
