@@ -1,7 +1,8 @@
 """Game-by-game score predictions for the coming week, and a record of how they turned out.
 
 Each game's expected margin comes straight from the standings model: both teams' ratings
-(healthy rating minus whoever is still out for that game) plus home court. The expected total
+(healthy rating minus whoever is still out for that game) plus home court, plus the head-to-head edge
+when the two teams have already met (model.h2h_edges). The expected total
 comes from how many points each team's games have produced this season, shrunk toward the
 league average early on. Margin and total together give a predicted score.
 
@@ -22,7 +23,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .data_io import load_all, load_games, load_players
-from .model import HOME_COURT, Settings, injury_penalties, team_ratings, win_prob
+from .model import HOME_COURT, Settings, h2h_edges, injury_penalties, team_ratings, win_prob
 
 WEEK_DAYS = 7
 SCORING_PRIOR_GAMES = 10   # a team's scoring pace counts half once it has played this many games
@@ -75,7 +76,7 @@ def remaining_index(games: list[dict]) -> dict[tuple[str, str, str], tuple[int, 
 
 
 def predict_games(ratings: dict[str, float], pen: dict[str, list[float]], games: list[dict],
-                  start: str, days: int = WEEK_DAYS) -> list[dict]:
+                  start: str, days: int = WEEK_DAYS, h2h_games: float | None = None) -> list[dict]:
     """Predicted score for every unplayed game from `start` through the following `days` days.
 
     ratings: healthy rating per team. pen[team][g]: points missing in its g-th remaining game.
@@ -83,6 +84,7 @@ def predict_games(ratings: dict[str, float], pen: dict[str, list[float]], games:
     end = week_end(start, days)
     league, extra = team_scoring(games)
     idx = remaining_index(games)
+    edges = h2h_edges(ratings, games, Settings().h2h_games if h2h_games is None else h2h_games)
     out = []
     for g in sorted(games, key=lambda g: (g["date"], g["home"])):
         if played(g) or not (start <= g["date"] <= end):
@@ -90,7 +92,7 @@ def predict_games(ratings: dict[str, float], pen: dict[str, list[float]], games:
         h, a = g["home"], g["away"]
         gh, ga = idx[(g["date"], h, a)]
         eh = ratings[h] - pen[h][min(gh, len(pen[h]) - 1)]
-        ea = ratings[a] - pen[a][min(ga, len(pen[a]) - 1)]
+        ea = ratings[a] - pen[a][min(ga, len(pen[a]) - 1)] - edges.get((a, h), 0.0)
         margin = eh - ea + HOME_COURT
         total = 2 * league + (extra.get(h, 0.0) + extra.get(a, 0.0)) / 2
         ph, pa = half_up(total / 2 + margin / 2), half_up(total / 2 - margin / 2)

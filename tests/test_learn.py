@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from predictor.data_io import load_all, load_games, load_players
-from predictor.learn import GRID, MIN_GAMES, Replay, as_of, learn
+from predictor.learn import GRID, H2H_GRID, MIN_GAMES, Replay, as_of, learn
 from predictor.model import DEFAULTS, Settings, form_adjustment, team_ratings
 
 
@@ -21,14 +21,15 @@ def test_replay_matches_the_real_model(real):
     rp = Replay(teams, moves, players, games)
     day = len(rp.days) - 1
     before = [g for g in games if g["date"] < rp.days[day]]
-    s = Settings(weight_last=60, weight_line=40, weight_preseason=0, evidence_games=14, form_half_life=10)
+    s = Settings(weight_last=60, weight_line=40, weight_preseason=0, evidence_games=14, form_half_life=10,
+                 schedule_weight=0.5)
     expected, _, _ = team_ratings(as_of(teams, before), moves, s, [], players, before)
-    assert rp.ratings(0.6, 14, 10)[day] == pytest.approx(expected, abs=1e-9)
+    assert rp.ratings(0.6, 14, 10, 0.5)[day] == pytest.approx(expected, abs=1e-9)
 
 
 def test_learned_settings_stay_in_the_allowed_range(real):
     r = learn(*real)
-    for k, options in GRID.items():
+    for k, options in {**GRID, "h2h_games": H2H_GRID}.items():
         assert r["settings"][k] in options
     c = r["check"]
     assert c["learned"]["games"] == c["fixed"]["games"] > 0

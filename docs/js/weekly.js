@@ -157,12 +157,16 @@
     const s = L.settings, d = L.defaults || M.DEFAULTS, c = L.check || {};
     const split = (x) => `${Math.round(x * 100)} / ${100 - Math.round(x * 100)}`;
     const form = (h) => (+h ? `a game ${h} games back counts half` : "every game counts the same");
+    const sched = (w) => (w == null ? "off" : +w ? `${Math.round(+w * 100)}% of the adjustment` : "off");
+    const h2h = (k) => (k == null ? "off" : +k ? `shrunk by ${k} games` : "off");
     const rows = [
       ["Home court", `${d.home_court} pts`, `${s.home_court} pts`, "Points the home team gets in every pick."],
       ["Preseason rating is worth", `${d.evidence_games} games`, `${s.evidence_games} games`, "Higher means this season's results take over more slowly."],
       ["Last season / win total", split(d.last_share), split(s.last_share), "How the preseason rating is built."],
       ["Recent form", form(d.form_half_life), form(s.form_half_life), "Whether newer games count more than older ones."],
       ["Upset room", `${d.logistic_scale}`, `${s.logistic_scale}`, "Higher means more upsets expected, so less confident picks."],
+      ["Opponent strength", sched(d.schedule_weight), sched(s.schedule_weight), "Credit for results against teams with better records, blame for an easy schedule."],
+      ["Head-to-head", h2h(d.h2h_games), h2h(s.h2h_games), "Whether two teams' earlier games this season shift their next meeting and a playoff series. More meetings count for more."],
     ].map(([label, was, now, what]) => `<tr${was === now ? "" : ' class="changed"'}><td class="l">${label}</td><td>${was}</td><td><b>${now}</b></td><td class="l why">${what}</td></tr>`).join("");
     const lc = c.learned || {}, fc = c.fixed || {};
     const check = lc.games

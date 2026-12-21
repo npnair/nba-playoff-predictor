@@ -23,15 +23,15 @@ WESTERN CONFERENCE
    - **Last season (75%)**: 2025–26 net rating, regressed 30% toward average, plus an adjustment for each offseason move (`data/moves.csv`). The moves table is what makes last season's number describe this season's roster.
    - **Preseason win total (25%)**: the betting line, converted at 2.7 wins per point of margin. Lines are scaled so the league totals exactly 1,230 wins.
    - **Preseason games (0%, off by default)**: exhibition record, smoothed with a 3–3 ghost record because four or five preseason games say very little.
-2. **In-season blend.** Once games are played, each team's actual results are mixed in: 80% point differential and 20% win-loss record (turned into points), so a team that keeps closing out tight games gets a little credit without letting early-season luck take over. The preseason rating counts as a number of games of evidence that the model tunes itself (7 to start; see "Learning from its own picks"). On the web page this is the "How much this season counts" slider: sliding right lowers that number, so this season's games count for more. With 16 games played (Nov 21) and the learned setting of 20 games, that works out to about 36% games so far, 20% roster, 33% last season and 11% win total, and the games-so-far share keeps growing through the season.
+2. **In-season blend.** Once games are played, each team's actual results are mixed in: 80% point differential and 20% win-loss record (turned into points), so a team that keeps closing out tight games gets a little credit without letting early-season luck take over. The preseason rating counts as a number of games of evidence that the model tunes itself (7 to start; see "Learning from its own picks"). On the web page this is the "How much this season counts" slider: sliding right lowers that number, so this season's games count for more. With 16 games played (Nov 21) and the learned setting of 20 games, that works out to about 36% games so far, 20% roster, 33% last season and 11% win total, and the games-so-far share keeps growing through the season. Results can also be adjusted for opponent strength: each opponent counts at its record turned into points, and a team whose opponents so far had better records than average gets credit for the tougher schedule (an easy schedule costs it). How much of that adjustment applies is a learned setting, from off to full.
 3. **Current roster.** 20% of each team's rating comes from its roster today: the top 10 players by minutes, weighted by minutes and rated on Box Plus/Minus (this season blended with last). Trades, signings and players' form show up right away. Rosters and player stats refresh every morning.
 4. **Injuries, game by game.** Each injury has an impact (net rating points) and a number of games out. In every simulated season the team plays weaker for exactly those games. Opponents' injuries count too. Each injury also records the games the player has already missed. His absence is already in the team's point differential, so the model adds those games back before blending, which keeps the rating on a healthy-roster footing and stops an injury from being counted twice.
-5. **Simulate.** Each remaining game is played against a random opponent with home court worth the learned number of points (2.5 to start), and a logistic curve turns the rating gap into a win probability. Each simulated season also draws a random shock to every team's rating, sized by how uncertain that rating still is.
+5. **Simulate.** Each remaining game is played on the real schedule, with home court for the host worth the learned number of points (2.5 to start), and a logistic curve turns the rating gap into a win probability. When two teams have already met, they carry a head-to-head edge: in each earlier game, how much better one did than the ratings expected (mostly the margin, plus about 3 points for the win), summed and divided by the number of games plus a learned shrink. So beating a team three times counts for more than beating it once. If the schedule file doesn't match the standings, opponents are drawn at random instead. Each simulated season also draws a random shock to every team's rating, sized by how uncertain that rating still is.
 6. **Seed and play in.** Teams are ranked by wins in each conference. Seeds 7 vs 8 and 9 vs 10 play, then the 7/8 loser hosts the 9/10 winner for the final playoff spot.
 
 ### Learning from its own picks
 
-Every morning, before the day's predictions are saved, `predictor/learn.py` retunes the model on the games played so far. It replays the season in date order: on each game day it rates every team using only the games before that day, predicts that day's games, and scores the predictions against the real results. It does this for every combination of five settings and keeps the one whose win probabilities matched the results best (lowest log loss). The result is saved to `data/learned.json` and used by the standings, the weekly picks and the bracket, in Python and on the web page.
+Every morning, before the day's predictions are saved, `predictor/learn.py` retunes the model on the games played so far. It replays the season in date order: on each game day it rates every team using only the games before that day, predicts that day's games, and scores the predictions against the real results. It does this for every combination of six settings, then tunes the head-to-head shrink on top of the best of them, and keeps the one whose win probabilities matched the results best (lowest log loss). The result is saved to `data/learned.json` and used by the standings, the weekly picks and the bracket, in Python and on the web page.
 
 | Setting | What it controls | Allowed values |
 |---|---|---|
@@ -40,6 +40,8 @@ Every morning, before the day's predictions are saved, `predictor/learn.py` retu
 | Last season / win total | how the preseason rating is split | 50/50 to 90/10 |
 | Recent form | how fast old games fade (a game N games back counts half) | off, or 6 to 30 games |
 | Upset room | how spread out game results are, which sets how confident the picks are | 6.0 to 8.0 |
+| Opponent strength | how much of the strength-of-schedule adjustment applies | off, half or full |
+| Head-to-head | how much earlier meetings shift a matchup: the edge is shrunk by this many games of rating | off, 15 or 30 games |
 
 Why tune settings rather than bump a team up after a miss? The season's point differential already moves every team's rating after each game, so a separate "fix the miss" bonus would count the same game twice. Tuning is what changes *how* the model reacts to its mistakes. Three guardrails keep it from chasing noise: the allowed ranges above (widening them made the out-of-sample results worse), a small pull toward the starting values, and no learning at all until 100 games have been played.
 
@@ -51,13 +53,13 @@ The output for each team is projected wins, the chance of a top 6 seed, the chan
 
 ## Playoff bracket
 
-The second tab on the site fills out the full playoff bracket, play-in through the Finals. A series pick isn't simply the higher seed. Each matchup's expected margin (points per game on a neutral court) blends three estimates:
+The second tab on the site fills out the full playoff bracket, play-in through the Finals. A series pick isn't simply the higher seed. Each matchup's expected margin (points per game on a neutral court) blends two estimates and adds the head-to-head edge:
 
 | Factor | Weight | What it measures |
 |---|---|---|
-| Team strength | 50% | Each team's rating from the standings model, after injuries that last into the playoffs |
+| Team strength | 70% | Each team's rating from the standings model, after injuries that last into the playoffs |
 | Starting five | 30% | The five most-played healthy players on each side, lined up PG to C and compared slot by slot on Box Plus/Minus adjusted for past playoff form, counted at 36 playoff minutes |
-| Season series | 20% | The two teams' head-to-head results this season, adjusted for home court and blended with 4 games' worth of team strength because the sample is small |
+| Head-to-head | added on top | The same head-to-head edge the regular season uses: how much better than expected each team did in their games this season, wins included, with more meetings counting for more. Off when the daily tuning finds it doesn't help |
 
 The combined edge sets every game's win probability, with 2.5 points of home court in the 2-2-1-1-1 format. Playing out every possible best-of-seven gives the chance of each result (4-0 through 0-4); the bracket shows the favorite and their most likely number of games. Clicking any series shows the factor breakdown, all eight outcomes, the position-by-position matchups and the season's games between the two teams.
 
@@ -156,7 +158,7 @@ nba-playoff-predictor/
 │   ├── model.py             ratings, injuries, season simulation, play-in, clinch logic
 │   ├── learn.py             retunes the model's settings each day by replaying the season's games
 │   ├── standings_source.py  fetch and validate the ESPN standings feed
-│   ├── playoffs.py          bracket model: starting fives, season series, best-of-seven odds
+│   ├── playoffs.py          bracket model: starting fives, head-to-head, best-of-seven odds
 │   ├── playoff_history.py   each player's playoff form compared with the regular season
 │   ├── bref.py              Basketball-Reference schedule, player stats and roster pages
 │   └── __main__.py          command line interface
@@ -189,7 +191,7 @@ The impact values for injuries and roster moves are judgment-based estimates, no
 
 ## Limitations
 
-- Opponents are drawn at random rather than from the real schedule, so strength of schedule and back-to-backs are not modeled.
+- Back-to-backs and travel are not modeled.
 - Ties in the standings are broken randomly instead of with the NBA's tiebreaker rules.
 - The win total lines already price in injuries known before mid-October, so long absences are counted partly twice. Impacts are kept moderate to offset this.
 - Player impact values are estimates. A player-level metric such as EPM or RAPTOR would make them more precise.

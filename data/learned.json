@@ -6,14 +6,18 @@
   "evidence_games": 10,
   "home_court": 2.0,
   "form_half_life": 10,
-  "logistic_scale": 8.0
+  "logistic_scale": 8.0,
+  "schedule_weight": 0.0,
+  "h2h_games": 0
  },
  "defaults": {
   "home_court": 2.5,
   "logistic_scale": 7.0,
   "last_share": 0.75,
   "evidence_games": 7,
-  "form_half_life": 0
+  "form_half_life": 0,
+  "schedule_weight": 0.0,
+  "h2h_games": 0
  },
  "check": {
   "since": "2026-10-29",

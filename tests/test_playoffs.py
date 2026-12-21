@@ -96,10 +96,25 @@ def test_season_series_from_both_sides():
     assert [g["margin"] for g in played] == [10, -6] and scheduled == 1
 
 
-def test_h2h_falls_back_to_team_strength_without_games():
-    assert h2h_estimate([], 3.0) == 3.0
+def test_h2h_edge_is_zero_without_games_or_when_off():
+    assert h2h_estimate([], 3.0, 15) == 0.0
     sweep = [{"a_home": True, "margin": 20}] * 4
-    assert 3.0 < h2h_estimate(sweep, 3.0) < 20
+    assert h2h_estimate(sweep, 3.0, 0) == 0.0
+    assert 0 < h2h_estimate(sweep, 3.0, 15) < 20
+
+
+def test_h2h_edge_grows_with_repeat_wins():
+    """Beating the same team three times counts for more than beating it once."""
+    win = {"a_home": True, "margin": 8}
+    loss_back = {"a_home": False, "margin": -12}
+    one, three = h2h_estimate([win], 0.0, 15), h2h_estimate([win] * 3, 0.0, 15)
+    assert 0 < one < three
+    assert h2h_estimate([loss_back] * 3, 0.0, 15) < 0
+
+
+def test_h2h_edge_counts_the_win_not_just_the_margin():
+    """A one-point win counts for more than a one-point loss would cost, beyond the margin itself."""
+    assert h2h_estimate([{"a_home": True, "margin": 1}], 0.0, 15) > 0 > h2h_estimate([{"a_home": True, "margin": -1}], 0.0, 15)
 
 
 # ---------------------------------------------------------------- matchups and bracket
@@ -125,10 +140,14 @@ def test_bracket_is_complete_and_consistent():
         assert s["games"] in (4, 5, 6, 7) and 0.5 <= s["prob"] <= 1
 
 
-def test_season_series_can_flip_a_close_series():
+def test_season_series_can_flip_a_close_series(monkeypatch):
+    import predictor.playoffs as playoffs
     strengths = {"A": 0.5, "B": 0.0}
-    even = matchup(ctx_for(strengths), "A", "B")
     beatdowns = [{"date": f"2026-1{k}-01", "home": "A" if k % 2 else "B", "away": "B" if k % 2 else "A",
                   "home_pts": 90 if k % 2 else 125, "away_pts": 125 if k % 2 else 90} for k in range(4)]
+    monkeypatch.setattr(playoffs, "H2H_GAMES", 15.0)
+    even = matchup(ctx_for(strengths), "A", "B")
     flipped = matchup(ctx_for(strengths, beatdowns), "A", "B")
     assert even["margin"] > 0 > flipped["margin"]
+    monkeypatch.setattr(playoffs, "H2H_GAMES", 0.0)          # switched off: the season series changes nothing
+    assert matchup(ctx_for(strengths, beatdowns), "A", "B")["margin"] == pytest.approx(even["margin"])

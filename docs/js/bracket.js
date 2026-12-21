@@ -166,14 +166,16 @@
     const h2hRecord = s.played.length
       ? (() => { const aw = s.played.filter((g) => g.margin > 0).length; return `${aw}-${s.played.length - aw} ${aw >= s.played.length - aw ? esc(a) : esc(b)}`; })()
       : null;
-    const h2hNote = s.played.length
-      ? `Season series ${h2hRecord} (from ${esc(a)}'s side: ${s.played.map((g) => signed(g.margin)).join(", ")}). Counted alongside 4 games' worth of team strength.`
-      : `They haven't played yet this season${s.scheduled ? ` (${s.scheduled} game${s.scheduled > 1 ? "s" : ""} scheduled)` : ""}, so this follows team strength.`;
+    const h2hNote = !s.played.length
+      ? `They haven't played yet this season${s.scheduled ? ` (${s.scheduled} game${s.scheduled > 1 ? "s" : ""} scheduled)` : ""}, so there's no head-to-head edge.`
+      : PO.H2H_GAMES > 0
+        ? `Season series ${h2hRecord} (from ${esc(a)}'s side: ${s.played.map((g) => signed(g.margin)).join(", ")}). How much better than expected each team did in those games, wins included, shrunk by ${PO.H2H_GAMES} games of team strength, so more meetings count for more.`
+        : `Season series ${h2hRecord} (from ${esc(a)}'s side: ${s.played.map((g) => signed(g.margin)).join(", ")}). Head-to-head is switched off for now: in the daily replay of this season's games it hasn't made picks more accurate.`;
 
     const factors = `
       ${factor("Team strength", Math.round(W.rating * 100) + "%", s.ratingGap, a, b, "Gap in team rating from the standings model, after injuries.")}
       ${factor("Starting five", Math.round(W.lineup * 100) + "%", s.lineupGap, a, b, `${esc(s.slotsWon >= 3 ? a : b)} wins ${Math.max(s.slotsWon, s.slots.length - s.slotsWon)} of ${s.slots.length} position matchups${hasPlayoffHistory ? ", using each player's past playoff form" : ""}.`)}
-      ${factor("Season series", Math.round(W.h2h * 100) + "%", s.h2h, a, b, h2hNote)}
+      ${factor("Head-to-head", PO.H2H_GAMES > 0 ? "added" : "off", s.h2h, a, b, h2hNote)}
       <div class="factor total"><span class="lbl">Combined edge</span>
         <span class="val">${Math.abs(s.margin) < 0.05 ? "even" : `${esc(s.margin >= 0 ? a : b)} by ${Math.abs(s.margin).toFixed(1)} pts a game`}</span>
         <span class="note">On a neutral court. Home court adds ${PO.HOME_COURT} points to whoever is hosting.</span></div>`;

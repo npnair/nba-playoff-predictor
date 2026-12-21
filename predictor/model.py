@@ -13,12 +13,17 @@ Pipeline:
    signings as they happen and reads player form directly, not just team results.
    Recent games can count more than older ones (a game from `form_half_life` games ago counts half
    as much as the latest), so a team that has turned a corner moves faster than its season average.
-3. Simulate every remaining game, lowering a team's rating while injured players are out.
+   Results are adjusted for opponent strength: a team whose opponents so far have had better records
+   gets credit for the harder schedule (`schedule_weight` of the gap to an average schedule).
+3. Simulate every remaining game on the real schedule, lowering a team's rating while injured players
+   are out. Two teams that have already met carry a head-to-head edge: how much better one did than
+   the ratings expected in their games so far, wins included, shrunk by `h2h_games` games of rating so
+   that a 3-0 season series counts more than a single win (0 turns it off).
 4. Seed each conference by wins, then play the 7-10 play-in tournament.
 
 Home court, the spread of game results, the preseason blend, how much the preseason counts and the
 recent-form half-life are tuned every day against the games already played (predictor/learn.py).
-The tuned values live in data/learned.json; without that file the hand-picked defaults below apply.
+Opponent strength and the head-to-head weight are tuned the same way. The tuned values live in data/learned.json; without that file the hand-picked defaults below apply.
 """
 
 from __future__ import annotations
@@ -36,6 +41,8 @@ DEFAULTS = {
     "last_share": 0.75,       # preseason blend: share on last season, the rest on the win total line
     "evidence_games": 7,      # how many games of evidence the preseason rating counts for
     "form_half_life": 0,      # games until an old result counts half as much as the latest (0 = all equal)
+    "schedule_weight": 0.0,   # share of the opponent-strength adjustment applied (0 = off, 1 = full)
+    "h2h_games": 0,           # head-to-head edge is shrunk by this many games of rating (0 = off)
 }
 LEARNED = {**DEFAULTS, **load_learned().get("settings", {})}
 
@@ -49,6 +56,7 @@ RATING_SD = 3.0                 # uncertainty in a preseason rating, points
 RECORD_SHARE = 0.2              # share of the in-season result taken from W-L record, rest from margin
 ROSTER_SHARE = 0.2              # share of each team's rating taken from its current roster's player stats
 ROSTER_SIZE = 10                # players in the rotation that the roster rating counts
+WIN_POINTS = GAMES / (2 * WINS_PER_POINT)   # one game's win or loss, as points of margin (about 15)
 
 
 @dataclass
@@ -58,6 +66,8 @@ class Settings:
     weight_preseason: float = 0
     evidence_games: float = LEARNED["evidence_games"]   # games of evidence the preseason rating counts for
     form_half_life: float = LEARNED["form_half_life"]   # 0 = every game this season counts the same
+    schedule_weight: float = LEARNED["schedule_weight"]  # opponent-strength adjustment, 0 = off
+    h2h_games: float = LEARNED["h2h_games"]              # head-to-head shrinkage in games, 0 = off
     sims: int = 5000
     seed: int | None = None
 
@@ -156,6 +166,72 @@ def form_adjustment(teams: list[Team], games: list[dict] | None, half_life: floa
     return out
 
 
+def schedule_adjustment(teams: list[Team], games: list[dict] | None) -> np.ndarray:
+    """Points of margin each team's schedule so far was harder (+) or easier (-) than average.
+
+    Each opponent counts at its record converted to points of margin; a team's number is the average
+    over the games it has played, centered so the league average is zero.
+    """
+    out = np.zeros(len(teams))
+    if not games:
+        return out
+    idx = {t.id: i for i, t in enumerate(teams)}
+    rec = np.array([record_margin(t) if t.games_played else 0.0 for t in teams])
+    total, count = np.zeros(len(teams)), np.zeros(len(teams))
+    for g in games:
+        if g.get("home_pts") is None or g.get("away_pts") is None:
+            continue
+        h, a = idx.get(g["home"]), idx.get(g["away"])
+        if h is None or a is None:
+            continue
+        total[h] += rec[a]; count[h] += 1
+        total[a] += rec[h]; count[a] += 1
+    played = count > 0
+    if not played.any():
+        return out
+    out[played] = total[played] / count[played]
+    out[played] -= out[played].mean()
+    return out
+
+
+def game_result(margin: float) -> float:
+    """One game as evidence, in points: mostly the margin, plus a little for winning."""
+    return (1 - RECORD_SHARE) * margin + RECORD_SHARE * (WIN_POINTS if margin > 0 else -WIN_POINTS)
+
+
+def h2h_edge(meetings: list[tuple[float, bool]], rating_gap: float, h2h_games: float, home_court: float) -> float:
+    """Extra points for team a against team b from their games so far this season.
+
+    meetings: (a's margin, a was home) for each game already played. Each game is compared with what
+    the ratings expected (rating gap plus home court), and the misses are summed and divided by the
+    number of games plus `h2h_games`, so more meetings count for more. 0 when h2h_games is 0.
+    """
+    if not meetings or h2h_games <= 0:
+        return 0.0
+    miss = sum(game_result(m) - (rating_gap + (home_court if home else -home_court)) for m, home in meetings)
+    return miss / (len(meetings) + h2h_games)
+
+
+def meetings_by_pair(games: list[dict] | None) -> dict[tuple[str, str], list[tuple[float, bool]]]:
+    """Played games between each pair, from the first-named team's side, both orders."""
+    out: dict[tuple[str, str], list[tuple[float, bool]]] = {}
+    for g in games or []:
+        if g.get("home_pts") is None or g.get("away_pts") is None:
+            continue
+        m = g["home_pts"] - g["away_pts"]
+        out.setdefault((g["home"], g["away"]), []).append((m, True))
+        out.setdefault((g["away"], g["home"]), []).append((-m, False))
+    return out
+
+
+def h2h_edges(ratings: dict[str, float], games: list[dict] | None, h2h_games: float,
+              home_court: float | None = None) -> dict[tuple[str, str], float]:
+    """{(a, b): head-to-head edge for a over b} for every pair that has met."""
+    hc = HOME_COURT if home_court is None else home_court
+    return {(a, b): h2h_edge(m, ratings[a] - ratings[b], h2h_games, hc)
+            for (a, b), m in meetings_by_pair(games).items() if a in ratings and b in ratings}
+
+
 def roster_ratings(teams: list[Team], players: list[dict] | None) -> np.ndarray | None:
     """Healthy-roster strength in points of margin vs average, from player Box Plus/Minus.
 
@@ -195,6 +271,7 @@ def team_ratings(teams: list[Team], moves: list[Move], s: Settings, injuries: li
     gp = np.array([t.games_played for t in teams], dtype=float)
     observed = np.array([observed_margin(t) for t in teams])
     observed += np.where(gp > 0, form_adjustment(teams, games, s.form_half_life), 0.0)
+    observed += np.where(gp > 0, s.schedule_weight * schedule_adjustment(teams, games), 0.0)
     rating = (prior * k + observed * gp + healthy_bonus(teams, injuries)) / (k + gp)
     roster = roster_ratings(teams, players)
     if roster is not None:
@@ -246,6 +323,28 @@ def clinch_status(team: Team, teams: list[Team]) -> str:
     return ""
 
 
+def remaining_schedule(teams: list[Team], games: list[dict] | None) -> list[tuple[int, int, int, int]] | None:
+    """Unplayed games as (home index, away index, home's game number, away's game number), in date
+    order, so injuries line up with weekly.remaining_index. None when the schedule doesn't match the
+    standings (each team's unplayed games must equal its games left), so the caller falls back."""
+    if not games:
+        return None
+    idx = {t.id: i for i, t in enumerate(teams)}
+    seen = [0] * len(teams)
+    out = []
+    for g in sorted((g for g in games if g.get("home_pts") is None or g.get("away_pts") is None),
+                    key=lambda g: (g["date"], g["home"])):
+        h, a = idx.get(g["home"]), idx.get(g["away"])
+        if h is None or a is None:
+            return None
+        out.append((h, a, seen[h], seen[a]))
+        seen[h] += 1
+        seen[a] += 1
+    if any(seen[i] != t.games_left for i, t in enumerate(teams)):
+        return None
+    return out
+
+
 def simulate(teams: list[Team], injuries: list[Injury], moves: list[Move], s: Settings | None = None,
              players: list[dict] | None = None, games: list[dict] | None = None) -> list[dict]:
     s = s or Settings()
@@ -255,18 +354,31 @@ def simulate(teams: list[Team], injuries: list[Injury], moves: list[Move], s: Se
     pen = injury_penalties(teams, injuries)
     left = np.array([t.games_left for t in teams])
 
+    ids = [t.id for t in teams]
+    edge = np.zeros((n, n))   # edge[i, j]: head-to-head points for team i against team j
+    for (a, b), e in h2h_edges(dict(zip(ids, rating)), games, s.h2h_games).items():
+        edge[ids.index(a), ids.index(b)] = e
+
     # Each simulated season draws its own version of every team's true strength.
     strength = rating + rng.standard_normal((N, n)) * sd
     wins = np.tile(np.array([t.w for t in teams], dtype=float), (N, 1))
     rows = np.arange(N)
 
-    for i in range(n):
-        for g in range(left[i]):
-            opp = rng.integers(0, n - 1, N)
-            opp += opp >= i                                   # never play yourself
-            home = rng.random(N) < 0.5
-            p = win_prob(strength[:, i] - pen[i, g], strength[rows, opp] - pen[opp, g], home)
-            wins[:, i] += rng.random(N) < p
+    schedule = remaining_schedule(teams, games)
+    if schedule is not None:      # the real remaining schedule, each game played once
+        for h, a, gh, ga in schedule:
+            p = win_prob(strength[:, h] - pen[h, gh] + edge[h, a], strength[:, a] - pen[a, ga], True)
+            home_won = rng.random(N) < p
+            wins[:, h] += home_won
+            wins[:, a] += ~home_won
+    else:                         # no usable schedule: random opponents
+        for i in range(n):
+            for g in range(left[i]):
+                opp = rng.integers(0, n - 1, N)
+                opp += opp >= i                                   # never play yourself
+                home = rng.random(N) < 0.5
+                p = win_prob(strength[:, i] - pen[i, g] + edge[i, opp], strength[rows, opp] - pen[opp, g], home)
+                wins[:, i] += rng.random(N) < p
 
     top6 = np.zeros(n)
     play_in = np.zeros(n)

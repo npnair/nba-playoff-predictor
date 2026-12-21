@@ -78,7 +78,8 @@
   function settings() {
     return {
       weightLast: $("wLast").value, weightLine: $("wLine").value, weightPreseason: $("wPre").value,
-      evidenceGames: evidenceGames(), formHalfLife: L.form_half_life, sims: $("simSel").value,
+      evidenceGames: evidenceGames(), formHalfLife: L.form_half_life, scheduleWeight: L.schedule_weight,
+      h2hGames: L.h2h_games, sims: $("simSel").value,
     };
   }
   function showWeights() {
