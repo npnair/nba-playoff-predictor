@@ -4,7 +4,8 @@ Each matchup's expected margin (points per game on a neutral court) blends two e
 the head-to-head edge:
 
   team strength   70%  the predictor's end-of-season rating, after injuries
-  starting five   30%  each team's five starters compared position by position (Box Plus/Minus,
+  starting five   30%  each team's five starters (the best-BPM lineup from its 8-man rotation that
+                       fills PG to C; players out for the playoffs excluded) compared position by position (Box Plus/Minus,
                        played at 36 minutes a night as playoff rotations tighten), with each player's
                        BPM moved up or down by how he has played in past playoffs compared with the
                        regular season (predictor/playoff_history.py)
@@ -23,12 +24,14 @@ import math
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from itertools import combinations
 
 from .model import HOME_COURT, LEARNED, LOGISTIC_SCALE, h2h_edge
 
 WEIGHTS = {"rating": 0.70, "lineup": 0.30}
 H2H_GAMES = float(LEARNED["h2h_games"])   # head-to-head shrinkage in games (0 = off)
 STARTER_MINUTES = 36         # playoff starters' minutes per game
+ROTATION = 8                 # starters are picked from a team's top 8 healthy players by minutes
 PRIOR_MINUTES = 250          # player BPM is shrunk toward replacement level (-2) by this many minutes
 PRIOR_BPM = -2.0
 CUR_HALF_GAMES = 10          # this season's numbers count half once a player has played 10 games
@@ -109,11 +112,29 @@ def out_for_playoffs(players: list[dict], injuries: list, games_left: dict[str, 
 
 
 def starting_five(players: list[dict], team: str, out: set[str]) -> list[dict]:
-    """Top five healthy players by minutes, lined up PG to C."""
+    """The five healthy rotation players with the best playoff BPM that fill PG to C.
+
+    The rotation is the team's ROTATION healthy players with the most minutes per game, so a
+    high-BPM bench player in garbage time can't start. Each slot takes a player whose listed
+    position is within one step of it (a SG can play PG or SF, a PF can play C), and of all such
+    lineups the one with the highest total playoff BPM wins (ties go to more minutes). If no
+    lineup fits the positions, the rule loosens step by step.
+    """
     pool = sorted((p for p in players if p["team"] == team and p["bref_id"] not in out),
-                  key=lambda p: -p["mpg"])[:5]
-    pool.sort(key=lambda p: (pos_number(p["pos"]), -p["mpg"]))
-    return [{**p, "slot": SLOTS[k]} for k, p in enumerate(pool)]
+                  key=lambda p: -p["mpg"])[:ROTATION]
+    best: tuple | None = None
+    for tolerance in (1, 2, 4):
+        for combo in combinations(pool, min(5, len(pool))):
+            five = sorted(combo, key=lambda p: (pos_number(p["pos"]), -p["mpg"]))
+            if any(abs(pos_number(p["pos"]) - (k + 1)) > tolerance for k, p in enumerate(five)):
+                continue
+            score = (round(sum(playoff_bpm(p) for p in five), 6), sum(p["mpg"] for p in five))
+            if best is None or score > best[0]:
+                best = (score, five)
+        if best:
+            break
+    five = best[1] if best else []
+    return [{**p, "slot": SLOTS[k]} for k, p in enumerate(five)]
 
 
 def playoff_bpm(p: dict) -> float:
