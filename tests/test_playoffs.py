@@ -72,6 +72,35 @@ def test_injured_starter_is_replaced():
     assert "T000" not in [p["bref_id"] for p in five] and len(five) == 5
 
 
+def test_higher_bpm_starts_over_more_minutes():
+    # the sixth man by minutes has the better BPM at his position, so he starts
+    players = roster("T00", 1) + [player("T00", "sixth", "PG", 29.5, 4.0)]
+    players[1]["bpm"] = 0.5                              # the minutes-leader at PG
+    five = starting_five(players, "T00", set())
+    assert five[0]["bref_id"] == "sixth" and five[0]["slot"] == "PG"
+    assert "T001" not in [p["bref_id"] for p in five]
+
+
+def test_deep_bench_cannot_start_on_bpm_alone():
+    # a garbage-time player outside the top-8 rotation never starts, however good his BPM
+    players = roster("T00", 1) + [player("T00", "deep", "PG", 5, 9.0)]
+    assert "deep" not in [p["bref_id"] for p in starting_five(players, "T00", set())]
+
+
+def test_positions_stay_sensible():
+    # three centers with the best BPM can't all start: slots take players within one position step
+    players = roster("T00", 0) + [player("T00", f"big{k}", "C", 28, 5.0) for k in range(3)]
+    five = starting_five(players, "T00", set())
+    assert sum(p["pos"] == "C" for p in five) <= 2
+    assert five[0]["pos"] in ("PG", "G", "SG")
+
+
+def test_injured_high_bpm_player_is_skipped():
+    players = roster("T00", 1) + [player("T00", "star", "SF", 30, 8.0)]
+    assert "star" in [p["bref_id"] for p in starting_five(players, "T00", set())]
+    assert "star" not in [p["bref_id"] for p in starting_five(players, "T00", {"star"})]
+
+
 def test_injury_name_matching():
     assert matches_injury("Ben Simmons", injury_name("Ben Simmons (Achilles, season)"))
     assert matches_injury("Jaylen Watkins", injury_name("J. Watkins (ACL, season)"))

@@ -11,6 +11,7 @@
   const WIN_POINTS = 82 / (2 * 2.7);   // one game's win or loss as points (model.js WIN_POINTS)
   const RECORD_SHARE = 0.2;
   const STARTER_MINUTES = 36;
+  const ROTATION = 8;   // starters come from the top 8 healthy players by minutes
   const SLOTS = ["PG", "SG", "SF", "PF", "C"];
   const POS_NUMBER = { PG: 1, G: 1.5, SG: 2, GF: 2.5, SF: 3, F: 3.5, PF: 4, FC: 4.5, C: 5 };
   const HOME_PATTERN = [true, true, false, false, true, false, true];
@@ -40,10 +41,28 @@
     return out;
   }
 
+  // The best-playoff-BPM lineup from the top ROTATION healthy players by minutes that fills PG to C
+  // (each slot within one position step, loosened if nothing fits). Mirrors playoffs.starting_five.
   function startingFive(players, team, out) {
-    const pool = players.filter((p) => p.team === team && !out.has(p.bref_id)).sort((a, b) => b.mpg - a.mpg).slice(0, 5);
-    pool.sort((a, b) => posNumber(a.pos) - posNumber(b.pos) || b.mpg - a.mpg);
-    return pool.map((p, k) => ({ ...p, slot: SLOTS[k] }));
+    const pool = players.filter((p) => p.team === team && !out.has(p.bref_id)).sort((a, b) => b.mpg - a.mpg).slice(0, ROTATION);
+    const size = Math.min(5, pool.length);
+    const combos = [];
+    (function pick(start, chosen) {
+      if (chosen.length === size) { combos.push(chosen.slice()); return; }
+      for (let i = start; i < pool.length; i++) { chosen.push(pool[i]); pick(i + 1, chosen); chosen.pop(); }
+    })(0, []);
+    let best = null;
+    for (const tolerance of [1, 2, 4]) {
+      combos.forEach((combo) => {
+        const five = combo.slice().sort((a, b) => posNumber(a.pos) - posNumber(b.pos) || b.mpg - a.mpg);
+        if (five.some((p, k) => Math.abs(posNumber(p.pos) - (k + 1)) > tolerance)) return;
+        const bpm = Math.round(five.reduce((s, p) => s + playoffBpm(p), 0) * 1e6) / 1e6;
+        const mpg = five.reduce((s, p) => s + p.mpg, 0);
+        if (!best || bpm > best.bpm || (bpm === best.bpm && mpg > best.mpg)) best = { bpm, mpg, five };
+      });
+      if (best) break;
+    }
+    return (best ? best.five : []).map((p, k) => ({ ...p, slot: SLOTS[k] }));
   }
   // Regular season BPM plus how the player has done in past playoffs (0 with no playoff history)
   const playoffBpm = (p) => p.bpm + (p.po_adj || 0);

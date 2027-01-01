@@ -58,7 +58,7 @@ The second tab on the site fills out the full playoff bracket, play-in through t
 | Factor | Weight | What it measures |
 |---|---|---|
 | Team strength | 70% | Each team's rating from the standings model, after injuries that last into the playoffs |
-| Starting five | 30% | The five most-played healthy players on each side, lined up PG to C and compared slot by slot on Box Plus/Minus adjusted for past playoff form, counted at 36 playoff minutes |
+| Starting five | 30% | Each side's best lineup by Box Plus/Minus (adjusted for past playoff form) from its top 8 healthy players by minutes, filling PG to C with each player within one position of his slot, then compared slot by slot and counted at 36 playoff minutes. Players out for the playoffs are left out |
 | Head-to-head | added on top | The same head-to-head edge the regular season uses: how much better than expected each team did in their games this season, wins included, with more meetings counting for more. Off when the daily tuning finds it doesn't help |
 
 The combined edge sets every game's win probability, with 2.5 points of home court in the 2-2-1-1-1 format. Playing out every possible best-of-seven gives the chance of each result (4-0 through 0-4); the bracket shows the favorite and their most likely number of games. Clicking any series shows the factor breakdown, all eight outcomes, the position-by-position matchups and the season's games between the two teams.
