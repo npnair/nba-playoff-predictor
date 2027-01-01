@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31",
- "games": 497,
+ "updated": "2027-01-01",
+ "games": 506,
  "settings": {
   "last_share": 0.75,
   "evidence_games": 14,
@@ -22,18 +22,18 @@
  "check": {
   "since": "2026-10-29",
   "learned": {
-   "right": 274,
-   "games": 429,
-   "pct": 0.6387,
+   "right": 282,
+   "games": 438,
+   "pct": 0.6438,
    "margin_off": 14.24,
-   "log_loss": 0.6239
+   "log_loss": 0.6201
   },
   "fixed": {
-   "right": 280,
-   "games": 429,
-   "pct": 0.6527,
-   "margin_off": 14.32,
-   "log_loss": 0.6278
+   "right": 285,
+   "games": 438,
+   "pct": 0.6507,
+   "margin_off": 14.33,
+   "log_loss": 0.6249
   }
  }
 }
